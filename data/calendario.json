@@ -243,7 +243,8 @@
     "Valle Lebaniego|Naval": {
       "fecha": "2026-12-06",
       "campo": "Tama",
-      "estado": ""
+      "estado": "",
+      "hora": "13:00"
     }
   }
 }
