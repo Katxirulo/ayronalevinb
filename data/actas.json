@@ -13844,5 +13844,165 @@
       }
     ],
     "marcador": null
+  },
+  "246600": {
+    "version": 2,
+    "jornada": 12,
+    "local": "Gimnástica",
+    "visitante": "Valle Lebaniego",
+    "arbitro": "SOLOMONSON VALLINES, LUCAS",
+    "equipos": {
+      "Gimnástica": {
+        "titulares": [
+          {
+            "dorsal": "13",
+            "nombre": "GONZALEZ GANGAS, ALEX"
+          },
+          {
+            "dorsal": "4",
+            "nombre": "GOMEZ CALDERON, MANUEL"
+          },
+          {
+            "dorsal": "5",
+            "nombre": "GONZÁLEZ FERNÁNDEZ, JOEL"
+          },
+          {
+            "dorsal": "6",
+            "nombre": "PESO ORTIZ, MARTIN"
+          },
+          {
+            "dorsal": "8",
+            "nombre": "GONZÁLEZ SÁNCHEZ, MATEO"
+          },
+          {
+            "dorsal": "9",
+            "nombre": "ALONSO FERNÁNDEZ, ÁNTONIO"
+          },
+          {
+            "dorsal": "11",
+            "nombre": "LAAZAIRI EL AMRAOUI, BADR"
+          },
+          {
+            "dorsal": "14",
+            "nombre": "LANDERAS PEREZ, ADRIAN"
+          }
+        ],
+        "suplentes": [
+          {
+            "dorsal": "1",
+            "nombre": "RUIZ MUÑOZ, FELIPE"
+          },
+          {
+            "dorsal": "3",
+            "nombre": "HOYOS CALDERON, MARCO"
+          },
+          {
+            "dorsal": "7",
+            "nombre": "MORENO FERNANDEZ, MARTIN"
+          },
+          {
+            "dorsal": "10",
+            "nombre": "GARCIA CORDÓN, MARTÍN"
+          }
+        ]
+      },
+      "Valle Lebaniego": {
+        "titulares": [
+          {
+            "dorsal": "1",
+            "nombre": "FEIJOO FERNÁNDEZ, MIGUEL"
+          },
+          {
+            "dorsal": "7",
+            "nombre": "PARVANA, YANNIS RADU"
+          },
+          {
+            "dorsal": "8",
+            "nombre": "PABLOS PRIETO, HUGO"
+          },
+          {
+            "dorsal": "10",
+            "nombre": "MARTIN FOMBELLIDA, MATEO"
+          },
+          {
+            "dorsal": "11",
+            "nombre": "SAINZ BRIZ, VIDAL"
+          },
+          {
+            "dorsal": "13",
+            "nombre": "MARTIN FOMBELLIDA, JIMENA"
+          },
+          {
+            "dorsal": "14",
+            "nombre": "ROJO FERNANDEZ, LUCAS"
+          },
+          {
+            "dorsal": "15",
+            "nombre": "LAMADRID DIAZ, CAYETANO"
+          }
+        ],
+        "suplentes": [
+          {
+            "dorsal": "12",
+            "nombre": "DUQUE DE CELIS, ALEJANDRO"
+          },
+          {
+            "dorsal": "4",
+            "nombre": "POSADA GONZÁLEZ, JAIRO"
+          },
+          {
+            "dorsal": "5",
+            "nombre": "VELARDE FERNÁNDEZ, LARO"
+          },
+          {
+            "dorsal": "9",
+            "nombre": "GONZÁLEZ ALONSO, MARTÍN"
+          },
+          {
+            "dorsal": "16",
+            "nombre": "LOZANO ALBUJAR, SERGIO"
+          }
+        ]
+      }
+    },
+    "goles": [
+      {
+        "minuto": 1,
+        "jugador": "MARTIN FOMBELLIDA, MATEO",
+        "equipo": "Valle Lebaniego",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 3,
+        "jugador": "PARVANA, YANNIS RADU",
+        "equipo": "Valle Lebaniego",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 12,
+        "jugador": "GONZÁLEZ SÁNCHEZ, MATEO",
+        "equipo": "Gimnástica",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 17,
+        "jugador": "PESO ORTIZ, MARTIN",
+        "equipo": "Gimnástica",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 59,
+        "jugador": "PABLOS PRIETO, HUGO",
+        "equipo": "Valle Lebaniego",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 60,
+        "jugador": "GOMEZ CALDERON, MANUEL",
+        "equipo": "Gimnástica",
+        "tipo": "normal"
+      }
+    ],
+    "marcador": null
   }
 }
