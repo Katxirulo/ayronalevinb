@@ -183,7 +183,7 @@
     "Textil Escudo|Tropezón": {
       "fecha": "2026-11-29",
       "campo": "Cabezón de la Sal",
-      "estado": "",
+      "estado": "final",
       "hora": "10:00",
       "arbitro": "FERNANDEZ CUESTA, AMIA",
       "acta": "246597"
@@ -245,6 +245,48 @@
       "campo": "Tama",
       "estado": "",
       "hora": "13:00"
+    }
+  },
+  "14": {
+    "Amistad Sniace|Marina Sport": {
+      "fecha": "2026-12-13",
+      "campo": "Oscar Freire 2",
+      "estado": ""
+    },
+    "Bezana|Ayron": {
+      "fecha": "2026-12-13",
+      "campo": "Santa Cruz de Bezana",
+      "estado": ""
+    },
+    "Esclavas|Valle Lebaniego": {
+      "fecha": "2026-12-13",
+      "campo": "Comp. Albericia (A)",
+      "estado": ""
+    },
+    "Gimnástica|Calasanz": {
+      "fecha": "2026-12-13",
+      "campo": "El Malecón 2",
+      "estado": ""
+    },
+    "Milinde Reocín|Textil Escudo": {
+      "fecha": "2026-12-13",
+      "campo": "Puente San Miguel",
+      "estado": ""
+    },
+    "Naval|Polanco": {
+      "fecha": "2026-12-13",
+      "campo": "Reinosa",
+      "estado": ""
+    },
+    "San Martín|Tropezón": {
+      "fecha": "2026-12-13",
+      "campo": "Suances",
+      "estado": ""
+    },
+    "Vimenor|San Agustín": {
+      "fecha": "2026-12-13",
+      "campo": "Vioño",
+      "estado": ""
     }
   }
 }

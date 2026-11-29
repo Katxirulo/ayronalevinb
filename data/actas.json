@@ -13708,5 +13708,141 @@
       }
     ],
     "marcador": null
+  },
+  "246597": {
+    "version": 2,
+    "jornada": 12,
+    "local": "Textil Escudo",
+    "visitante": "Tropezón",
+    "arbitro": "FERNANDEZ CUESTA, AMIA",
+    "equipos": {
+      "Textil Escudo": {
+        "titulares": [
+          {
+            "dorsal": "1",
+            "nombre": "COSIO NIETO, MATEO"
+          },
+          {
+            "dorsal": "19",
+            "nombre": "PEREZ IBAÑEZ, PABLO"
+          },
+          {
+            "dorsal": "20",
+            "nombre": "FIDALGO VIDAL, MARCOS"
+          },
+          {
+            "dorsal": "21",
+            "nombre": "IRIZABAL BELTRAN, MARTIN"
+          },
+          {
+            "dorsal": "22",
+            "nombre": "GONZALEZ CENDON, PABLO"
+          },
+          {
+            "dorsal": "23",
+            "nombre": "VAZQUEZ ODRIOZOLA, MARIO"
+          },
+          {
+            "dorsal": "26",
+            "nombre": "SAMPEDRO BERRIO, DANIEL"
+          },
+          {
+            "dorsal": "27",
+            "nombre": "URRACA CANO, SERGIO"
+          }
+        ],
+        "suplentes": [
+          {
+            "dorsal": "18",
+            "nombre": "JORDAN MUÑIZ, LARO"
+          },
+          {
+            "dorsal": "24",
+            "nombre": "LOPEZ RENEDO, MARTIN"
+          },
+          {
+            "dorsal": "28",
+            "nombre": "ALONSO ECHEVARRIA, MARCOS"
+          }
+        ]
+      },
+      "Tropezón": {
+        "titulares": [
+          {
+            "dorsal": "13",
+            "nombre": "AGUDO DEL RIO, PEDRO"
+          },
+          {
+            "dorsal": "2",
+            "nombre": "BEL AOUJA AMRAQUI, AYMAN"
+          },
+          {
+            "dorsal": "3",
+            "nombre": "SANTAMARIA LOPEZ, MATEO"
+          },
+          {
+            "dorsal": "4",
+            "nombre": "OMAR GONZALEZ, OMAR"
+          },
+          {
+            "dorsal": "7",
+            "nombre": "CAMARA CAMARA, ALIOU"
+          },
+          {
+            "dorsal": "9",
+            "nombre": "FERNANDEZ SAINZ, MARTIN"
+          },
+          {
+            "dorsal": "10",
+            "nombre": "BUENAGA FERNANDEZ CUETO, MAURO"
+          },
+          {
+            "dorsal": "14",
+            "nombre": "LAMA MARTINEZ PEDROSA, LUCAS"
+          }
+        ],
+        "suplentes": [
+          {
+            "dorsal": "1",
+            "nombre": "VILLAR OCHANDO, LUCAS"
+          },
+          {
+            "dorsal": "8",
+            "nombre": "HENAO MARTINEZ, STEVEN ALEJANDRO"
+          },
+          {
+            "dorsal": "11",
+            "nombre": "GOMEZ SOTORRIOS, ILAY"
+          }
+        ]
+      }
+    },
+    "goles": [
+      {
+        "minuto": 18,
+        "jugador": "LOPEZ RENEDO, MARTIN",
+        "equipo": "Textil Escudo",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 25,
+        "jugador": "LOPEZ RENEDO, MARTIN",
+        "equipo": "Textil Escudo",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 36,
+        "jugador": "GONZALEZ CENDON, PABLO",
+        "equipo": "Textil Escudo",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 39,
+        "jugador": "BUENAGA FERNANDEZ CUETO, MAURO",
+        "equipo": "Tropezón",
+        "tipo": "penalti"
+      }
+    ],
+    "marcador": null
   }
 }
