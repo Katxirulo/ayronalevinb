@@ -297,9 +297,10 @@
       "estado": ""
     },
     "San Martín|Tropezón": {
-      "fecha": "2026-12-13",
+      "fecha": "2026-12-12",
       "campo": "Suances",
-      "estado": ""
+      "estado": "",
+      "hora": "09:30"
     },
     "Vimenor|San Agustín": {
       "fecha": "2026-12-13",
