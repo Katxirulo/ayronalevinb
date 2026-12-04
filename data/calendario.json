@@ -202,49 +202,65 @@
       "fecha": "2026-12-05",
       "campo": "Vargas",
       "estado": "",
-      "hora": "17:30"
+      "hora": "17:30",
+      "arbitro": "PEREZ CALDERON, MANUEL",
+      "acta": "246610"
     },
     "Calasanz|San Martín": {
       "fecha": "2026-12-06",
       "campo": "Comp. Albericia (A)",
       "estado": "",
-      "hora": "10:00"
+      "hora": "10:00",
+      "arbitro": "ALTUNA PEREZ, AXEL",
+      "acta": "246606"
     },
     "Marina Sport|Esclavas": {
       "fecha": "2026-12-05",
       "campo": "Alberto Perez Blanco 1",
       "estado": "",
-      "hora": "10:00"
+      "hora": "10:00",
+      "arbitro": "VALDERREY ALLER , ANGEL",
+      "acta": "246609"
     },
     "Milinde Reocín|Bezana": {
       "fecha": "2026-12-06",
       "campo": "Puente San Miguel",
       "estado": "",
-      "hora": "10:00"
+      "hora": "10:00",
+      "arbitro": "RUIZ GONZALEZ, ABRAHAM",
+      "acta": "246611"
     },
     "Polanco|Gimnástica": {
       "fecha": "2026-12-05",
       "campo": "Polanco",
       "estado": "",
-      "hora": "12:00"
+      "hora": "12:00",
+      "arbitro": "FRANCIS RUIZ, LEO",
+      "acta": "246607"
     },
     "San Agustín|Textil Escudo": {
       "fecha": "2026-12-05",
       "campo": "San Agustin",
       "estado": "",
-      "hora": "10:30"
+      "hora": "10:30",
+      "arbitro": "PEÑA DIEZ DE VELASCO, JUAN",
+      "acta": "246604"
     },
     "Tropezón|Vimenor": {
       "fecha": "2026-12-05",
       "campo": "Tanos 1",
       "estado": "",
-      "hora": "15:30"
+      "hora": "15:30",
+      "arbitro": "RUIZ GONZALEZ, ABRAHAM",
+      "acta": "246605"
     },
     "Valle Lebaniego|Naval": {
       "fecha": "2026-12-06",
       "campo": "Tama",
       "estado": "",
-      "hora": "13:00"
+      "hora": "13:00",
+      "arbitro": "QUEVEDO CALLEJA, DIEGO",
+      "acta": "246608"
     }
   },
   "14": {
@@ -254,14 +270,16 @@
       "estado": ""
     },
     "Bezana|Ayron": {
-      "fecha": "2026-12-13",
+      "fecha": "2026-12-12",
       "campo": "Santa Cruz de Bezana",
-      "estado": ""
+      "estado": "",
+      "hora": "10:00"
     },
     "Esclavas|Valle Lebaniego": {
-      "fecha": "2026-12-13",
+      "fecha": "2026-12-12",
       "campo": "Comp. Albericia (A)",
-      "estado": ""
+      "estado": "",
+      "hora": "12:30"
     },
     "Gimnástica|Calasanz": {
       "fecha": "2026-12-13",
