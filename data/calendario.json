@@ -284,7 +284,8 @@
     "Gimnástica|Calasanz": {
       "fecha": "2026-12-13",
       "campo": "El Malecón 2",
-      "estado": ""
+      "estado": "",
+      "hora": "10:00"
     },
     "Milinde Reocín|Textil Escudo": {
       "fecha": "2026-12-13",
@@ -292,9 +293,10 @@
       "estado": ""
     },
     "Naval|Polanco": {
-      "fecha": "2026-12-13",
+      "fecha": "2026-12-12",
       "campo": "Reinosa",
-      "estado": ""
+      "estado": "",
+      "hora": "10:00"
     },
     "San Martín|Tropezón": {
       "fecha": "2026-12-12",
