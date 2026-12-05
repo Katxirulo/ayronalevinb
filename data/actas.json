@@ -14004,5 +14004,267 @@
       }
     ],
     "marcador": null
+  },
+  "246609": {
+    "version": 2,
+    "jornada": 13,
+    "local": "Marina Sport",
+    "visitante": "Esclavas",
+    "arbitro": "VALDERREY ALLER , ANGEL",
+    "equipos": {
+      "Marina Sport": {
+        "titulares": [
+          {
+            "dorsal": "13",
+            "nombre": "SEOANE ABASCAL, ALEJANDRO"
+          },
+          {
+            "dorsal": "5",
+            "nombre": "GARRALDA YEZERSKA, MARTIN"
+          },
+          {
+            "dorsal": "7",
+            "nombre": "MARTINEZ CALLEJA, EDUARDO"
+          },
+          {
+            "dorsal": "8",
+            "nombre": "CASTAÑERA LAVIN, MARTIN"
+          },
+          {
+            "dorsal": "9",
+            "nombre": "RUIZ DIEZ, ARES"
+          },
+          {
+            "dorsal": "10",
+            "nombre": "MUÑIZ RUIZ, MIGUEL"
+          },
+          {
+            "dorsal": "12",
+            "nombre": "GONZALEZ RIVAS, HUGO"
+          },
+          {
+            "dorsal": "14",
+            "nombre": "SAIZ DIEGO, MAURO"
+          }
+        ],
+        "suplentes": [
+          {
+            "dorsal": "2",
+            "nombre": "RUIZ BODEGAS, HUGO"
+          },
+          {
+            "dorsal": "3",
+            "nombre": "SAIZ DIEGO, OSCAR"
+          },
+          {
+            "dorsal": "4",
+            "nombre": "CHAPARRO PÉREZ, DIEGO"
+          },
+          {
+            "dorsal": "6",
+            "nombre": "GOMEZ EXPOSITO, BRUNO"
+          },
+          {
+            "dorsal": "11",
+            "nombre": "MARTINEZ OPORTO, HECTOR"
+          }
+        ]
+      },
+      "Esclavas": {
+        "titulares": [
+          {
+            "dorsal": "1",
+            "nombre": "SIÑERIZ RODRIGUEZ, MIGUEL"
+          },
+          {
+            "dorsal": "5",
+            "nombre": "PRIETO VENERO, NEL"
+          },
+          {
+            "dorsal": "7",
+            "nombre": "MAZA COBO, JORGE"
+          },
+          {
+            "dorsal": "8",
+            "nombre": "IDROBO GIMIAS, YAMPIER SAID"
+          },
+          {
+            "dorsal": "9",
+            "nombre": "SALVADOR MIERA, CLARA"
+          },
+          {
+            "dorsal": "10",
+            "nombre": "GOMEZ COSIO, ISABEL"
+          },
+          {
+            "dorsal": "20",
+            "nombre": "ALONSO DE CELADA GARCIA, JAIME"
+          },
+          {
+            "dorsal": "22",
+            "nombre": "FERNANDEZ ROSADO, CARLOS"
+          }
+        ],
+        "suplentes": [
+          {
+            "dorsal": "11",
+            "nombre": "VAN DEN EYNDE SOLIS, JUAN"
+          },
+          {
+            "dorsal": "27",
+            "nombre": "GUERRERO SOLORZANO, DANIEL"
+          }
+        ]
+      }
+    },
+    "goles": [
+      {
+        "minuto": 15,
+        "jugador": "CHAPARRO PÉREZ, DIEGO",
+        "equipo": "Marina Sport",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 32,
+        "jugador": "MUÑIZ RUIZ, MIGUEL",
+        "equipo": "Marina Sport",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 55,
+        "jugador": "GARRALDA YEZERSKA, MARTIN",
+        "equipo": "Marina Sport",
+        "tipo": "normal"
+      }
+    ],
+    "marcador": null
+  },
+  "246604": {
+    "version": 2,
+    "jornada": 13,
+    "local": "San Agustín",
+    "visitante": "Textil Escudo",
+    "arbitro": "PEÑA DIEZ DE VELASCO, JUAN",
+    "equipos": {
+      "San Agustín": {
+        "titulares": [
+          {
+            "dorsal": "1",
+            "nombre": "POSTIGO GUTIERRE, ALEXANDER"
+          },
+          {
+            "dorsal": "2",
+            "nombre": "CONDE ARRIZABALAGA, MARTIN"
+          },
+          {
+            "dorsal": "6",
+            "nombre": "VIVANCO GONZALEZ, ENRIQUE"
+          },
+          {
+            "dorsal": "7",
+            "nombre": "SAEZ ALVAREZ-NOVOA, DAVID"
+          },
+          {
+            "dorsal": "8",
+            "nombre": "RUIZ PAREDES, PEDRO JULIÁN"
+          },
+          {
+            "dorsal": "9",
+            "nombre": "EXPOSITO MAZA, JUAN"
+          },
+          {
+            "dorsal": "12",
+            "nombre": "SILIO SANZ, BORJA"
+          },
+          {
+            "dorsal": "19",
+            "nombre": "GARCÍA-RIVERA BESOY, ROBERTO"
+          }
+        ],
+        "suplentes": [
+          {
+            "dorsal": "4",
+            "nombre": "GUTIERREZ GOMEZ, MARCOS"
+          },
+          {
+            "dorsal": "14",
+            "nombre": "SIERRA NOVO, MATEO"
+          },
+          {
+            "dorsal": "16",
+            "nombre": "DE LA FUENTE GUTIERREZ, PEDRO"
+          },
+          {
+            "dorsal": "20",
+            "nombre": "LOPEZ CARRANCEJA, ANTON"
+          },
+          {
+            "dorsal": "23",
+            "nombre": "CAJETE GRIJELMO, JUAN"
+          }
+        ]
+      },
+      "Textil Escudo": {
+        "titulares": [
+          {
+            "dorsal": "1",
+            "nombre": "COSIO NIETO, MATEO"
+          },
+          {
+            "dorsal": "19",
+            "nombre": "PEREZ IBAÑEZ, PABLO"
+          },
+          {
+            "dorsal": "20",
+            "nombre": "FIDALGO VIDAL, MARCOS"
+          },
+          {
+            "dorsal": "21",
+            "nombre": "IRIZABAL BELTRAN, MARTIN"
+          },
+          {
+            "dorsal": "22",
+            "nombre": "GONZALEZ CENDON, PABLO"
+          },
+          {
+            "dorsal": "23",
+            "nombre": "VAZQUEZ ODRIOZOLA, MARIO"
+          },
+          {
+            "dorsal": "26",
+            "nombre": "SAMPEDRO BERRIO, DANIEL"
+          },
+          {
+            "dorsal": "27",
+            "nombre": "URRACA CANO, SERGIO"
+          }
+        ],
+        "suplentes": [
+          {
+            "dorsal": "24",
+            "nombre": "LOPEZ RENEDO, MARTIN"
+          },
+          {
+            "dorsal": "28",
+            "nombre": "ALONSO ECHEVARRIA, MARCOS"
+          }
+        ]
+      }
+    },
+    "goles": [
+      {
+        "minuto": 42,
+        "jugador": "EXPOSITO MAZA, JUAN",
+        "equipo": "San Agustín",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 48,
+        "jugador": "VAZQUEZ ODRIOZOLA, MARIO",
+        "equipo": "Textil Escudo",
+        "tipo": "normal"
+      }
+    ],
+    "marcador": null
   }
 }
