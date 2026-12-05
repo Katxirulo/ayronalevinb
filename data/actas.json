@@ -14548,5 +14548,149 @@
       }
     ],
     "marcador": null
+  },
+  "246610": {
+    "version": 2,
+    "jornada": 13,
+    "local": "Ayron",
+    "visitante": "Amistad Sniace",
+    "arbitro": "PEREZ CALDERON, MANUEL",
+    "equipos": {
+      "Ayron": {
+        "titulares": [
+          {
+            "dorsal": "1",
+            "nombre": "SAN ROMÁN RUIZ, PABLO"
+          },
+          {
+            "dorsal": "3",
+            "nombre": "GOMEZ PEREZ, LUCAS"
+          },
+          {
+            "dorsal": "4",
+            "nombre": "GUTIERREZ CARRAL, JUAN"
+          },
+          {
+            "dorsal": "5",
+            "nombre": "SAINZ SAINZ, HUGO"
+          },
+          {
+            "dorsal": "6",
+            "nombre": "ORTIZ FERNANDEZ, IGOR"
+          },
+          {
+            "dorsal": "8",
+            "nombre": "RODRIGUEZ HERRERO, DAVID"
+          },
+          {
+            "dorsal": "9",
+            "nombre": "MARTÍN SÁNCHEZ, SERGIO"
+          },
+          {
+            "dorsal": "12",
+            "nombre": "APARICIO CRESPO, ALEJANDRO"
+          }
+        ],
+        "suplentes": [
+          {
+            "dorsal": "2",
+            "nombre": "CARRAL COBO, LEO"
+          },
+          {
+            "dorsal": "10",
+            "nombre": "EXPÓSITO GOMEZ, DIEGO"
+          },
+          {
+            "dorsal": "16",
+            "nombre": "ORDOÑEZ FRAILE, ASIER"
+          }
+        ]
+      },
+      "Amistad Sniace": {
+        "titulares": [
+          {
+            "dorsal": "13",
+            "nombre": "HOYOS HERRERO, JOEL"
+          },
+          {
+            "dorsal": "3",
+            "nombre": "DE LA TORRE BLANCO, EKAIN"
+          },
+          {
+            "dorsal": "7",
+            "nombre": "RODRIGUEZ GOMEZ, PABLO"
+          },
+          {
+            "dorsal": "8",
+            "nombre": "FREIRE SAINZ, JUAN"
+          },
+          {
+            "dorsal": "11",
+            "nombre": "CALDERON MARTINEZ, DARIO"
+          },
+          {
+            "dorsal": "12",
+            "nombre": "SOUSA GARCIA, NICO"
+          },
+          {
+            "dorsal": "14",
+            "nombre": "DE SANTIAGO JORRIN, LEO"
+          },
+          {
+            "dorsal": "15",
+            "nombre": "QUINTANAL ZARRABETIA, JAIRO"
+          }
+        ],
+        "suplentes": [
+          {
+            "dorsal": "1",
+            "nombre": "GUTIERREZ CEREZO, HUGO"
+          },
+          {
+            "dorsal": "4",
+            "nombre": "DE LA PINTA SALCES, MARIO"
+          },
+          {
+            "dorsal": "5",
+            "nombre": "GARCIA TORRE, MANUEL"
+          },
+          {
+            "dorsal": "6",
+            "nombre": "FERNANDEZ PARDO, DYLAN"
+          },
+          {
+            "dorsal": "9",
+            "nombre": "PIÑERO MARTIN, ALBA"
+          }
+        ]
+      }
+    },
+    "goles": [
+      {
+        "minuto": 12,
+        "jugador": "DE LA TORRE BLANCO, EKAIN",
+        "equipo": "Amistad Sniace",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 22,
+        "jugador": "MARTÍN SÁNCHEZ, SERGIO",
+        "equipo": "Ayron",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 35,
+        "jugador": "RODRIGUEZ HERRERO, DAVID",
+        "equipo": "Ayron",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 38,
+        "jugador": "APARICIO CRESPO, ALEJANDRO",
+        "equipo": "Ayron",
+        "tipo": "normal"
+      }
+    ],
+    "marcador": null
   }
 }
