@@ -1,13 +1,14 @@
 name: Actualizar resultados desde Web
 
 on:
-
-  workflow_dispatch:     # botón de ejecución manual
+  # Lo lanza cron-job.org cada 15 min los días de partido y a las 20:23 a diario (y el botón manual).
+  # Cada ejecución hace una sola pasada y termina en 1-2 minutos: la frecuencia la marca cron-job.org.
+  workflow_dispatch:
 
 permissions:
   contents: write
 
-# solo una ejecución a la vez: si hay una en marcha (en bucle), las programadas esperan en vez de pisarla
+# solo una ejecución a la vez; si llega otra mientras una está en marcha, espera
 concurrency:
   group: actualizar
   cancel-in-progress: false
@@ -15,27 +16,20 @@ concurrency:
 jobs:
   actualizar:
     runs-on: ubuntu-latest
-    timeout-minutes: 340   # un día de partidos completo (máximo de GitHub: 360)
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install requests beautifulsoup4 lxml
-      - name: Actualizar (y repetir cada 20 min mientras queden partidos de hoy sin resultado)
+      - name: Actualizar resultados, horarios y actas
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          for vuelta in $(seq 1 15); do
-            echo "::group::Vuelta $vuelta ($(TZ=Europe/Madrid date +%H:%M))"
-            python scripts/actualizar.py || echo "El script ha fallado en esta vuelta; se sigue."
-            git add index.html data/
-            if ! git diff --cached --quiet; then
-              git commit -m "Actualizar resultados y actas de partidos"
-              git pull --rebase --autostash && git push
-            fi
-            echo "::endgroup::"
-            python scripts/quedan_hoy.py || break
-            echo "Nueva vuelta en 20 minutos..."
-            sleep 1200
-          done
+          python scripts/actualizar.py
+          git add index.html data/
+          if ! git diff --cached --quiet; then
+            git commit -m "Actualizar resultados y actas de partidos"
+            git pull --rebase --autostash && git push
+          fi
