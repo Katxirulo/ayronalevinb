@@ -14266,5 +14266,157 @@
       }
     ],
     "marcador": null
+  },
+  "246607": {
+    "version": 2,
+    "jornada": 13,
+    "local": "Polanco",
+    "visitante": "Gimnástica",
+    "arbitro": "FRANCIS RUIZ, LEO",
+    "equipos": {
+      "Polanco": {
+        "titulares": [
+          {
+            "dorsal": "1",
+            "nombre": "SÁNCHEZ ÁLVAREZ, DAVID"
+          },
+          {
+            "dorsal": "4",
+            "nombre": "MARTÍNEZ DÍEZ, MARCO"
+          },
+          {
+            "dorsal": "8",
+            "nombre": "GONZÁLEZ GARCÍA, PABLO"
+          },
+          {
+            "dorsal": "16",
+            "nombre": "GONZALEZ FERNANDEZ, CARLO"
+          },
+          {
+            "dorsal": "19",
+            "nombre": "GARCÍA GONZÁLEZ, PABLO"
+          },
+          {
+            "dorsal": "28",
+            "nombre": "DÍAZ GUTIÉRREZ, ENZO"
+          },
+          {
+            "dorsal": "40",
+            "nombre": "CRUCES POSTIGO, DAVID"
+          },
+          {
+            "dorsal": "80",
+            "nombre": "LOKE HARTFORD, LEO ZEN YU"
+          }
+        ],
+        "suplentes": [
+          {
+            "dorsal": "9",
+            "nombre": "BUENAGA OBESO, MARIO"
+          },
+          {
+            "dorsal": "10",
+            "nombre": "HERRERA SAIZ, ENZO"
+          },
+          {
+            "dorsal": "25",
+            "nombre": "AGUERO VELASCO, JAIME"
+          }
+        ]
+      },
+      "Gimnástica": {
+        "titulares": [
+          {
+            "dorsal": "1",
+            "nombre": "RUIZ MUÑOZ, FELIPE"
+          },
+          {
+            "dorsal": "3",
+            "nombre": "HOYOS CALDERON, MARCO"
+          },
+          {
+            "dorsal": "4",
+            "nombre": "GOMEZ CALDERON, MANUEL"
+          },
+          {
+            "dorsal": "5",
+            "nombre": "GONZÁLEZ FERNÁNDEZ, JOEL"
+          },
+          {
+            "dorsal": "7",
+            "nombre": "MORENO FERNANDEZ, MARTIN"
+          },
+          {
+            "dorsal": "8",
+            "nombre": "GONZÁLEZ SÁNCHEZ, MATEO"
+          },
+          {
+            "dorsal": "10",
+            "nombre": "GARCIA CORDÓN, MARTÍN"
+          },
+          {
+            "dorsal": "14",
+            "nombre": "LANDERAS PEREZ, ADRIAN"
+          }
+        ],
+        "suplentes": [
+          {
+            "dorsal": "13",
+            "nombre": "GONZALEZ GANGAS, ALEX"
+          },
+          {
+            "dorsal": "6",
+            "nombre": "PESO ORTIZ, MARTIN"
+          },
+          {
+            "dorsal": "9",
+            "nombre": "ALONSO FERNÁNDEZ, ÁNTONIO"
+          },
+          {
+            "dorsal": "11",
+            "nombre": "LAAZAIRI EL AMRAOUI, BADR"
+          }
+        ]
+      }
+    },
+    "goles": [
+      {
+        "minuto": 11,
+        "jugador": "LOKE HARTFORD, LEO ZEN YU",
+        "equipo": "Polanco",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 18,
+        "jugador": "PESO ORTIZ, MARTIN",
+        "equipo": "Gimnástica",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 30,
+        "jugador": "ALONSO FERNÁNDEZ, ÁNTONIO",
+        "equipo": "Gimnástica",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 44,
+        "jugador": "CRUCES POSTIGO, DAVID",
+        "equipo": "Polanco",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 47,
+        "jugador": "ALONSO FERNÁNDEZ, ÁNTONIO",
+        "equipo": "Gimnástica",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 55,
+        "jugador": "LANDERAS PEREZ, ADRIAN",
+        "equipo": "Gimnástica",
+        "tipo": "normal"
+      }
+    ],
+    "marcador": null
   }
 }
