@@ -14418,5 +14418,135 @@
       }
     ],
     "marcador": null
+  },
+  "246605": {
+    "version": 2,
+    "jornada": 13,
+    "local": "Tropezón",
+    "visitante": "Vimenor",
+    "arbitro": "RUIZ GONZALEZ, ABRAHAM",
+    "equipos": {
+      "Tropezón": {
+        "titulares": [
+          {
+            "dorsal": "1",
+            "nombre": "VILLAR OCHANDO, LUCAS"
+          },
+          {
+            "dorsal": "3",
+            "nombre": "SANTAMARIA LOPEZ, MATEO"
+          },
+          {
+            "dorsal": "4",
+            "nombre": "OMAR GONZALEZ, OMAR"
+          },
+          {
+            "dorsal": "7",
+            "nombre": "CAMARA CAMARA, ALIOU"
+          },
+          {
+            "dorsal": "9",
+            "nombre": "FERNANDEZ SAINZ, MARTIN"
+          },
+          {
+            "dorsal": "10",
+            "nombre": "BUENAGA FERNANDEZ CUETO, MAURO"
+          },
+          {
+            "dorsal": "11",
+            "nombre": "GOMEZ SOTORRIOS, ILAY"
+          },
+          {
+            "dorsal": "14",
+            "nombre": "LAMA MARTINEZ PEDROSA, LUCAS"
+          }
+        ],
+        "suplentes": [
+          {
+            "dorsal": "6",
+            "nombre": "GUTIERREZ DEL RIO, VIDAL"
+          },
+          {
+            "dorsal": "8",
+            "nombre": "HENAO MARTINEZ, STEVEN ALEJANDRO"
+          },
+          {
+            "dorsal": "15",
+            "nombre": "FERNANDEZ GUTIERREZ, ERIK"
+          }
+        ]
+      },
+      "Vimenor": {
+        "titulares": [
+          {
+            "dorsal": "1",
+            "nombre": "GONZALEZ HOYO, SAUL"
+          },
+          {
+            "dorsal": "4",
+            "nombre": "GARCIA ACEREDA, PABLO"
+          },
+          {
+            "dorsal": "5",
+            "nombre": "EZZEKRAOUI BENELGOUSSA, SOHAIL"
+          },
+          {
+            "dorsal": "7",
+            "nombre": "SAÑUDO ORTIZ, MARTIN"
+          },
+          {
+            "dorsal": "8",
+            "nombre": "PRECIADO CARAMÉS, DANIEL"
+          },
+          {
+            "dorsal": "9",
+            "nombre": "HEREDIA FERNÁNDEZ, MAURO"
+          },
+          {
+            "dorsal": "10",
+            "nombre": "DIEGO DE LA RIVA, MARTÍN"
+          },
+          {
+            "dorsal": "11",
+            "nombre": "SOLORZANO ORTIZ, DANI"
+          }
+        ],
+        "suplentes": [
+          {
+            "dorsal": "3",
+            "nombre": "SÁNCHEZ GIL, IBAI"
+          },
+          {
+            "dorsal": "6",
+            "nombre": "LOPEZ GARCIA, CARLOS"
+          },
+          {
+            "dorsal": "14",
+            "nombre": "GIL SAN MARTIN, GONZALO"
+          }
+        ]
+      }
+    },
+    "goles": [
+      {
+        "minuto": 21,
+        "jugador": "GIL SAN MARTIN, GONZALO",
+        "equipo": "Vimenor",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 26,
+        "jugador": "FERNANDEZ SAINZ, MARTIN",
+        "equipo": "Tropezón",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 48,
+        "jugador": "FERNANDEZ GUTIERREZ, ERIK",
+        "equipo": "Tropezón",
+        "tipo": "normal"
+      }
+    ],
+    "marcador": null
   }
 }
