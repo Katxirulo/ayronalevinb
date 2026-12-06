@@ -15044,5 +15044,124 @@
       }
     ],
     "marcador": null
+  },
+  "246608": {
+    "version": 2,
+    "jornada": 13,
+    "local": "Valle Lebaniego",
+    "visitante": "Naval",
+    "arbitro": "QUEVEDO CALLEJA, DIEGO",
+    "equipos": {
+      "Valle Lebaniego": {
+        "titulares": [
+          {
+            "dorsal": "1",
+            "nombre": "FEIJOO FERNÁNDEZ, MIGUEL"
+          },
+          {
+            "dorsal": "7",
+            "nombre": "PARVANA, YANNIS RADU"
+          },
+          {
+            "dorsal": "8",
+            "nombre": "PABLOS PRIETO, HUGO"
+          },
+          {
+            "dorsal": "9",
+            "nombre": "GONZÁLEZ ALONSO, MARTÍN"
+          },
+          {
+            "dorsal": "10",
+            "nombre": "MARTIN FOMBELLIDA, MATEO"
+          },
+          {
+            "dorsal": "11",
+            "nombre": "SAINZ BRIZ, VIDAL"
+          },
+          {
+            "dorsal": "13",
+            "nombre": "MARTIN FOMBELLIDA, JIMENA"
+          },
+          {
+            "dorsal": "15",
+            "nombre": "LAMADRID DIAZ, CAYETANO"
+          }
+        ],
+        "suplentes": [
+          {
+            "dorsal": "4",
+            "nombre": "POSADA GONZÁLEZ, JAIRO"
+          },
+          {
+            "dorsal": "14",
+            "nombre": "ROJO FERNANDEZ, LUCAS"
+          },
+          {
+            "dorsal": "16",
+            "nombre": "LOZANO ALBUJAR, SERGIO"
+          }
+        ]
+      },
+      "Naval": {
+        "titulares": [
+          {
+            "dorsal": "1",
+            "nombre": "FRAILE OLEA, DANIEL"
+          },
+          {
+            "dorsal": "6",
+            "nombre": "MANCHON GARCIA, MARIO"
+          },
+          {
+            "dorsal": "9",
+            "nombre": "LOPEZ MORENO, JESUS"
+          },
+          {
+            "dorsal": "10",
+            "nombre": "GUTIERREZ BUSTILLO, DIEGO"
+          },
+          {
+            "dorsal": "29",
+            "nombre": "CEBALLOS JORRIN, MARTIN"
+          },
+          {
+            "dorsal": "31",
+            "nombre": "MENDES RUIZ, MARCO"
+          },
+          {
+            "dorsal": "33",
+            "nombre": "LOPEZ GOMEZ, MARTIN"
+          },
+          {
+            "dorsal": "34",
+            "nombre": "DIEZ DIAZ, ORIOL"
+          }
+        ],
+        "suplentes": [
+          {
+            "dorsal": "8",
+            "nombre": "RAMOS CALDERON, MANUEL"
+          },
+          {
+            "dorsal": "30",
+            "nombre": "CASTAÑOS DE LEON, CRISTHIAN YARIEL"
+          },
+          {
+            "dorsal": "36",
+            "nombre": "PEREZ LOPEZ, MARTIN"
+          },
+          {
+            "dorsal": "38",
+            "nombre": "MANTILLA MARTIN, LEO"
+          },
+          {
+            "dorsal": "42",
+            "nombre": "HERREROS GUTIERREZ, AXEL"
+          }
+        ]
+      }
+    },
+    "goles": [],
+    "marcador": null
   }
 }
