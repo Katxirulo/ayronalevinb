@@ -312,5 +312,47 @@
       "estado": "",
       "hora": "10:00"
     }
+  },
+  "15": {
+    "Ayron|Milinde Reocín": {
+      "fecha": "2026-12-20",
+      "campo": "Vargas",
+      "estado": ""
+    },
+    "Calasanz|Naval": {
+      "fecha": "2026-12-20",
+      "campo": "Comp. Albericia (A)",
+      "estado": ""
+    },
+    "Marina Sport|Bezana": {
+      "fecha": "2026-12-20",
+      "campo": "Alberto Perez Blanco 1",
+      "estado": ""
+    },
+    "Polanco|Esclavas": {
+      "fecha": "2026-12-20",
+      "campo": "Polanco",
+      "estado": ""
+    },
+    "San Agustín|San Martín": {
+      "fecha": "2026-12-20",
+      "campo": "San Agustin",
+      "estado": ""
+    },
+    "Textil Escudo|Vimenor": {
+      "fecha": "2026-12-20",
+      "campo": "Cabezón de la Sal",
+      "estado": ""
+    },
+    "Tropezón|Gimnástica": {
+      "fecha": "2026-12-20",
+      "campo": "Tanos 2",
+      "estado": ""
+    },
+    "Valle Lebaniego|Amistad Sniace": {
+      "fecha": "2026-12-20",
+      "campo": "Tama",
+      "estado": ""
+    }
   }
 }
