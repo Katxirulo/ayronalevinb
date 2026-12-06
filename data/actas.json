@@ -14692,5 +14692,357 @@
       }
     ],
     "marcador": null
+  },
+  "246606": {
+    "version": 2,
+    "jornada": 13,
+    "local": "Calasanz",
+    "visitante": "San Martín",
+    "arbitro": "ALTUNA PEREZ, AXEL",
+    "equipos": {
+      "Calasanz": {
+        "titulares": [
+          {
+            "dorsal": "1",
+            "nombre": "DIEGO BERNAL, PABLO"
+          },
+          {
+            "dorsal": "2",
+            "nombre": "DE LA CONCHA VILLAFRUELA, LUCAS"
+          },
+          {
+            "dorsal": "3",
+            "nombre": "FARTO VAZQUEZ, LUCAS"
+          },
+          {
+            "dorsal": "5",
+            "nombre": "RUIZ ALONSO, BRUNO"
+          },
+          {
+            "dorsal": "6",
+            "nombre": "GARCIA BARREDO IBARRA, PABLO"
+          },
+          {
+            "dorsal": "7",
+            "nombre": "HIGUERA ANDECOCHEA, RODRIGO"
+          },
+          {
+            "dorsal": "10",
+            "nombre": "VEGEL CUERVAS-MONS, SIMON"
+          },
+          {
+            "dorsal": "12",
+            "nombre": "PILA SERRANO, PABLO"
+          }
+        ],
+        "suplentes": [
+          {
+            "dorsal": "13",
+            "nombre": "SILVA REYES, CAMILO MOISES"
+          },
+          {
+            "dorsal": "8",
+            "nombre": "LOPEZ PEÑA, HUGO"
+          },
+          {
+            "dorsal": "9",
+            "nombre": "SERNA ALONSO, RODRIGO"
+          },
+          {
+            "dorsal": "11",
+            "nombre": "MORENO GARCIA, IVAN"
+          }
+        ]
+      },
+      "San Martín": {
+        "titulares": [
+          {
+            "dorsal": "1",
+            "nombre": "DIEZ ALONSO, DIEGO"
+          },
+          {
+            "dorsal": "7",
+            "nombre": "PEÑIL GARCÍA, MARTÍN"
+          },
+          {
+            "dorsal": "8",
+            "nombre": "RODRIGUEZ BASAÑEZ, ALBERTO"
+          },
+          {
+            "dorsal": "9",
+            "nombre": "ROLDAN RUBAYO, HUGO"
+          },
+          {
+            "dorsal": "10",
+            "nombre": "GUTIERREZ VILA, CLAUDIA"
+          },
+          {
+            "dorsal": "11",
+            "nombre": "RIVERO CUELI, PABLO"
+          },
+          {
+            "dorsal": "15",
+            "nombre": "DIAZ MERINO, LUIS"
+          },
+          {
+            "dorsal": "16",
+            "nombre": "HOYAL PEREZ, TEO"
+          }
+        ],
+        "suplentes": [
+          {
+            "dorsal": "13",
+            "nombre": "FERNANDEZ ALDA, MARCO"
+          },
+          {
+            "dorsal": "6",
+            "nombre": "SEDANO CORRALES, BRUNO"
+          },
+          {
+            "dorsal": "12",
+            "nombre": "SAN MIGUEL COBO, ALBERTO"
+          },
+          {
+            "dorsal": "14",
+            "nombre": "OBREGON TRESGALLO, TOMAS"
+          }
+        ]
+      }
+    },
+    "goles": [
+      {
+        "minuto": 33,
+        "jugador": "DIAZ MERINO, LUIS",
+        "equipo": "San Martín",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 37,
+        "jugador": "GARCIA BARREDO IBARRA, PABLO",
+        "equipo": "Calasanz",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 41,
+        "jugador": "DE LA CONCHA VILLAFRUELA, LUCAS",
+        "equipo": "San Martín",
+        "tipo": "propia"
+      },
+      {
+        "minuto": 52,
+        "jugador": "RODRIGUEZ BASAÑEZ, ALBERTO",
+        "equipo": "San Martín",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 55,
+        "jugador": "RIVERO CUELI, PABLO",
+        "equipo": "San Martín",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 57,
+        "jugador": "RIVERO CUELI, PABLO",
+        "equipo": "San Martín",
+        "tipo": "normal"
+      }
+    ],
+    "marcador": null
+  },
+  "246611": {
+    "version": 2,
+    "jornada": 13,
+    "local": "Milinde Reocín",
+    "visitante": "Bezana",
+    "arbitro": "RUIZ GONZALEZ, ABRAHAM",
+    "equipos": {
+      "Milinde Reocín": {
+        "titulares": [
+          {
+            "dorsal": "1",
+            "nombre": "CAYON RUIZ, ERIC"
+          },
+          {
+            "dorsal": "2",
+            "nombre": "GOMEZ NIEVES, MARIO"
+          },
+          {
+            "dorsal": "4",
+            "nombre": "ALCORTA GARCIA, MIKEL"
+          },
+          {
+            "dorsal": "5",
+            "nombre": "FERNANDEZ NUÑEZ, LUCAS"
+          },
+          {
+            "dorsal": "6",
+            "nombre": "DIESTRO RAMOS, PABLO"
+          },
+          {
+            "dorsal": "7",
+            "nombre": "ALONSO GÓMEZ, LEO"
+          },
+          {
+            "dorsal": "10",
+            "nombre": "CUETO PONGA, LEO"
+          },
+          {
+            "dorsal": "14",
+            "nombre": "RUIZ FLORANES, LUCAS"
+          }
+        ],
+        "suplentes": [
+          {
+            "dorsal": "3",
+            "nombre": "GUTIERREZ CAYON, LEO"
+          },
+          {
+            "dorsal": "9",
+            "nombre": "COBO MONTIEL, MATEO"
+          },
+          {
+            "dorsal": "11",
+            "nombre": "GRANADO SAN EMETERIO, MARIO"
+          }
+        ]
+      },
+      "Bezana": {
+        "titulares": [
+          {
+            "dorsal": "1",
+            "nombre": "RODRIGUEZ ROJO, MARTIN"
+          },
+          {
+            "dorsal": "2",
+            "nombre": "GUTIERREZ FERNANDEZ, DYLAN"
+          },
+          {
+            "dorsal": "5",
+            "nombre": "DONICA DONICA, MAXIM"
+          },
+          {
+            "dorsal": "7",
+            "nombre": "GONZALEZ-ORTEGA HAYA, PABLO"
+          },
+          {
+            "dorsal": "8",
+            "nombre": "DIEZ ARRIBAS, LUCAS"
+          },
+          {
+            "dorsal": "11",
+            "nombre": "SOLAR MIERMONT, FABIO"
+          },
+          {
+            "dorsal": "12",
+            "nombre": "POO ORDOÑEZ, DARIO"
+          },
+          {
+            "dorsal": "15",
+            "nombre": "FIGUEROA PAEZ, JUAN ESTEBAN"
+          }
+        ],
+        "suplentes": [
+          {
+            "dorsal": "3",
+            "nombre": "CASTAÑO DARAVIÑA, JACOBO"
+          },
+          {
+            "dorsal": "4",
+            "nombre": "LOPEZ MAZO, IVAN"
+          },
+          {
+            "dorsal": "6",
+            "nombre": "NAKHAL ESTRADA, MOISES DAVID"
+          },
+          {
+            "dorsal": "9",
+            "nombre": "TORRONTEGUI GARCIA, DIEGO"
+          },
+          {
+            "dorsal": "10",
+            "nombre": "PEREZ JIMENEZ, ALEJANDRO"
+          },
+          {
+            "dorsal": "14",
+            "nombre": "CASUSO DE LA FUENTE, MIGUEL"
+          }
+        ]
+      }
+    },
+    "goles": [
+      {
+        "minuto": 4,
+        "jugador": "CASUSO DE LA FUENTE, MIGUEL",
+        "equipo": "Bezana",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 14,
+        "jugador": "SOLAR MIERMONT, FABIO",
+        "equipo": "Bezana",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 16,
+        "jugador": "RUIZ FLORANES, LUCAS",
+        "equipo": "Milinde Reocín",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 24,
+        "jugador": "FIGUEROA PAEZ, JUAN ESTEBAN",
+        "equipo": "Bezana",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 26,
+        "jugador": "RUIZ FLORANES, LUCAS",
+        "equipo": "Milinde Reocín",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 32,
+        "jugador": "FIGUEROA PAEZ, JUAN ESTEBAN",
+        "equipo": "Bezana",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 42,
+        "jugador": "COBO MONTIEL, MATEO",
+        "equipo": "Milinde Reocín",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 44,
+        "jugador": "COBO MONTIEL, MATEO",
+        "equipo": "Milinde Reocín",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 52,
+        "jugador": "CUETO PONGA, LEO",
+        "equipo": "Milinde Reocín",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 55,
+        "jugador": "GRANADO SAN EMETERIO, MARIO",
+        "equipo": "Milinde Reocín",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 56,
+        "jugador": "GUTIERREZ FERNANDEZ, DYLAN",
+        "equipo": "Bezana",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 60,
+        "jugador": "FIGUEROA PAEZ, JUAN ESTEBAN",
+        "equipo": "Bezana",
+        "tipo": "normal"
+      }
+    ],
+    "marcador": null
   }
 }
