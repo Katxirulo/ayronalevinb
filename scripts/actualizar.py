@@ -41,7 +41,7 @@ VERSION_ACTA = 2      # sube este número si cambias el formato y quieres volver
 PAUSA = 8             # segundos entre peticiones a la federación (si se piden muchas seguidas, corta)
 ESPERAS_BLOQUEO = [45, 120]  # esperas antes de cada reintento si la web responde vacío o raro
 MADRID = ZoneInfo("Europe/Madrid")
-DURACION_PARTIDO = timedelta(minutes=80)  # tras la hora de inicio, se da el partido por terminado
+DURACION_PARTIDO = timedelta(minutes=50)  # tras la hora de inicio, se pide el acta (si la federación aún pone «En juego», se espera)
 ACTA_SEGURA = timedelta(minutes=150)      # si no se ve el visto bueno de la federación, se espera esto
 
 
@@ -539,7 +539,13 @@ def revisar_jornadas(filas, cal, actas):
             d = dict(previo.get(clave, {}))
             p = en_pagina.get(frozenset((l, v)))
             if p:
+                # Una vez empezado el partido, la fecha y la hora guardadas no se tocan: mientras se juega,
+                # la federación pone en esa celda otra hora (no la de inicio) y la estropearía.
+                ini_guardado = inicio_partido(d)
+                fijo = bool(d.get("hora")) and ini_guardado is not None and ini_guardado <= ahora
                 for k in ("fecha", "hora", "campo", "arbitro", "acta"):
+                    if fijo and k in ("fecha", "hora"):
+                        continue
                     if p.get(k):
                         d[k] = p[k]
                 if p.get("fecha"):
@@ -550,7 +556,8 @@ def revisar_jornadas(filas, cal, actas):
 
             # --- Resultado ---
             ini = inicio_partido(d)
-            terminado = ini is not None and ahora >= ini + DURACION_PARTIDO
+            # Si la federación ya muestra el visto bueno, el partido está terminado aunque no haya pasado el tiempo
+            terminado = (ini is not None and ahora >= ini + DURACION_PARTIDO) or (p or {}).get("estado") == "final"
             reciente = ini is not None and ahora - ini <= timedelta(days=1, hours=12)
             estado = (p or {}).get("estado", "")
             d["estado"] = estado
