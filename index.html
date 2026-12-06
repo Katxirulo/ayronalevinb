@@ -98,6 +98,8 @@ td.pv{color:var(--v);font-weight:600}
 .estado-j{display:inline-block;font-size:13px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--fondo);border:1px solid var(--linea);color:var(--tinta-2)}
 .estado-j.vivo{background:var(--marcador);border-color:var(--marcador);color:#17201A}
 .lista-j{display:grid;gap:8px}
+.sel-hist select{font:600 14px var(--texto);color:var(--tinta);background:color-mix(in srgb,var(--tinta) 7%,transparent);border:0;border-radius:999px;padding:7px 14px;cursor:pointer}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .pj{border:1px solid var(--linea);border-radius:10px;padding:10px 12px;display:grid;gap:7px}
 .pj.yo{border-color:var(--club-1,var(--marcador));box-shadow:inset 4px 0 0 var(--club-1,var(--marcador))}
 .pj-meta{font-size:13px;color:var(--tinta-2);display:flex;flex-wrap:wrap;gap:4px 10px}
@@ -450,23 +452,20 @@ button.pj-res.abre[aria-expanded=true] .flecha{transform:rotate(180deg)}
       </div>
     </section>
 
-    <section class="bloque">
-      <h2 id="t-clas-jornada">Clasificación prevista</h2>
-      <p class="nota" id="nota-clas-jornada">Partidos jugados con su resultado real; los pendientes, con su resultado más probable (3, 1 o 0 puntos).</p>
-      <div class="desliza">
-        <table id="tabla-clas-jornada">
-          <thead><tr><th>#</th><th class="izq">Equipo</th><th>Antes</th><th id="th-jornada">Jornada</th><th>Pts</th><th></th></tr></thead>
-          <tbody></tbody>
-        </table>
+    <section class="bloque" id="historico">
+      <div class="cabecera">
+        <h2>📋 Histórico de resultados</h2>
+        <label class="sel-hist"><span class="vh">Jornada</span><select id="sel-hist" aria-label="Elegir jornada"></select></label>
       </div>
-      <div class="leyenda-zonas"><span><i style="background:var(--v)"></i>Ascienden los 2 primeros</span><span><i style="background:var(--d)"></i>Descienden los 4 últimos</span><span><b style="color:var(--tinta)">+3</b>&nbsp;puntos reales</span><span><i style="background:none;width:auto;height:auto;margin:0;font-style:italic">+3</i>&nbsp;resultado más probable</span></div>
+      <p class="nota" id="nota-historico">Elige una jornada y toca un resultado para ver los goleadores.</p>
+      <div class="lista-j" id="lista-historico"></div>
     </section>
   </div>
 
   <details>
     <summary>Cómo se calcula</summary>
     <p>Los resultados salen del cuadro que publica la Real Federación Cántabra de Fútbol. La jornada de cada partido jugado se deduce de su partido de vuelta (ida + 15).</p>
-    <p>La jornada en curso cambia sola: cuando se completa una jornada (o ya han pasado todas sus fechas), pasa a la siguiente. Los horarios y campos salen de la web de la federación, que los publica una semana antes. En la clasificación prevista de la jornada, los partidos ya jugados cuentan con su resultado real y los pendientes con su resultado más probable: 3 puntos al favorito, o 1 a cada uno si lo más probable es el empate.</p>
+    <p>La jornada en curso cambia sola: cuando se completa una jornada (o ya han pasado todas sus fechas), pasa a la siguiente. Los horarios y campos salen de la web de la federación, que los publica una semana antes.</p>
     <p>La clasificación se calcula aquí. Si hay empate a puntos, la federación puede aplicar otros criterios, como el enfrentamiento directo.</p>
     <p>Las probabilidades salen de los goles marcados y encajados por partido de cada equipo, suavizados hacia la media del grupo, con la ventaja de jugar en casa que muestran los resultados. Los goles se modelan con una distribución de Poisson. Las clasificaciones de 1ª vuelta y fin de liga simulan 10.000 veces los partidos pendientes, cada uno con 3, 1 o 0 puntos según sus probabilidades, y toman la mediana de puntos de cada equipo. Con pocos partidos jugados, es una tendencia, no un pronóstico seguro.</p>
   </details>
@@ -1054,8 +1053,6 @@ jornada,local,visitante,goles_local,goles_visitante
     document.querySelectorAll('[data-vista-j]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.vistaJ === vistaJ)));
 
     document.getElementById('t-jornada').textContent = 'Jornada ' + JV;
-    document.getElementById('t-clas-jornada').textContent = 'Clasificación prevista tras la J' + J;
-    document.getElementById('th-jornada').textContent = 'J' + J;
     const est = document.getElementById('estado-jornada');
     // Rojo «En juego» solo si hay algún partido disputándose ahora; si no, cuántos se han jugado
     const vivos = psV.filter((p) => enJuego(p)).length, esperando = psV.filter((p) => sinActa(p)).length;
@@ -1094,37 +1091,42 @@ jornada,local,visitante,goles_local,goles_visitante
     }).join('') || '<p class="nota">No hay partidos en esta jornada.</p>';
     if (hechosV) document.getElementById('nota-jornada').textContent += ' Toca un resultado para ver los goleadores.';
 
-    // Clasificación: la de antes de la jornada + resultado real o puntos esperados de esta jornada
-    const antes = clasificacion(J - 1);
-    const fila = Object.fromEntries(antes.map((r) => [r.equipo, { equipo: r.equipo, posAntes: r.pos, antes: r.pts, dg: r.dg, extra: 0, real: null }]));
-    for (const p of ps) {
-      if (p.gl !== null) {
-        const pl = p.gl > p.gv ? 3 : p.gl === p.gv ? 1 : 0, pv = p.gv > p.gl ? 3 : p.gl === p.gv ? 1 : 0;
-        Object.assign(fila[p.local], { extra: pl, real: true }); fila[p.local].dg += p.gl - p.gv;
-        Object.assign(fila[p.visitante], { extra: pv, real: true }); fila[p.visitante].dg += p.gv - p.gl;
-      } else if (p.q) {
-        // resultado más probable: victoria local, empate o victoria visitante
-        const mx = Math.max(p.q.pl, p.q.pe, p.q.pv);
-        const [a, b] = mx === p.q.pl ? [3, 0] : mx === p.q.pv ? [0, 3] : [1, 1];
-        Object.assign(fila[p.local], { extra: a, real: false, prob: mx });
-        Object.assign(fila[p.visitante], { extra: b, real: false, prob: mx });
-      }
-    }
-    const tabla = Object.values(fila).map((r) => ({ ...r, total: r.antes + r.extra }))
-      .sort((a, b) => b.total - a.total || b.dg - a.dg || a.equipo.localeCompare(b.equipo, 'es'))
-      .map((r, i) => ({ ...r, pos: i + 1 }));
-    const todoReal = tabla.every((r) => r.real !== false);
-    document.getElementById('nota-clas-jornada').textContent = todoReal && hechos
-      ? 'Jornada terminada: clasificación con los resultados reales.'
-      : 'Partidos jugados con su resultado real; los pendientes, con su resultado más probable (3, 1 o 0 puntos).';
-    document.querySelector('#tabla-clas-jornada tbody').innerHTML = tabla.map((r) => {
-      const d = r.posAntes - r.pos;
-      const mov = d > 0 ? `<span class="mov sube" title="Sube ${d}">▲${d}</span>` : d < 0 ? `<span class="mov baja" title="Baja ${-d}">▼${-d}</span>` : '<span class="mov igual" title="Igual">=</span>';
-      const ext = r.real === true ? `<td class="real">+${r.extra}</td>` : r.real === false ? `<td class="esperado" title="Resultado más probable (${pct(r.prob)}%)">+${r.extra}</td>` : '<td>–</td>';
-      return `<tr class="${r.equipo === eq ? 'yo' : ''}"><td>${zona(r.pos)}</td><td class="izq">${esc(r.equipo)}</td><td>${r.antes}</td>${ext}
-        <td><b>${r.antes + r.extra}</b></td><td>${mov}</td></tr>`;
-    }).join('');
+    pintarHistorico(eq, J);
   }
+
+  // HISTÓRICO DE RESULTADOS: jornadas con algún partido jugado, con goleadores al tocar el resultado
+  let jHist = null;
+  function pintarHistorico(eq, J) {
+    const jugadas = [...new Set(partidos.filter((p) => p.gl !== null).map((p) => p.j))].sort((a, b) => b - a);
+    const sel = document.getElementById('sel-hist'), lista = document.getElementById('lista-historico');
+    if (!jugadas.length) { sel.hidden = true; lista.innerHTML = '<p class="nota">Aún no hay resultados.</p>'; return; }
+    if (jHist === null || !jugadas.includes(jHist)) jHist = jugadas[0];
+    sel.innerHTML = jugadas.map((n) => `<option value="${n}"${n === jHist ? ' selected' : ''}>Jornada ${n}</option>`).join('');
+    const calH = (calendario && calendario[jHist]) || {};
+    const orden = (p) => (p.cal.fecha || '9999') + (p.cal.hora || '99:99');
+    const ps = partidos.filter((p) => p.j === jHist).map((p) => ({ ...p, cal: calH[p.local + '|' + p.visitante] || {} }))
+      .sort((a, b) => (a.gl === null) - (b.gl === null) || orden(a).localeCompare(orden(b)) || a.local.localeCompare(b.local, 'es'));
+    lista.innerHTML = ps.map((p) => {
+      const c = p.cal, yo = p.local === eq || p.visitante === eq;
+      const meta = [
+        c.fecha ? `<b>${esc(fecha(c.fecha))}</b>` : '',
+        c.hora && !c.aprox ? `<b>${esc(c.hora)} h</b>` : '',
+        c.campo ? esc(c.campo) : ''
+      ].filter(Boolean).join('<span aria-hidden="true">·</span>');
+      const centro = p.gl !== null
+        ? `<button type="button" class="pj-res abre" data-j="${p.j}" data-l="${esc(p.local)}" data-v="${esc(p.visitante)}" aria-expanded="false" title="Ver goleadores">${p.gl}–${p.gv}<span class="flecha" aria-hidden="true">▾</span></button>`
+        : '<span class="pj-res pend">–</span>';
+      return `<div class="pj${yo ? ' yo' : ''}">${meta ? `<div class="pj-meta">${meta}</div>` : ''}
+        <div class="pj-cruce"><span>${esc(p.local)}</span>${centro}<span class="vis">${esc(p.visitante)}</span></div>${p.gl !== null ? '<div class="pj-goles" hidden></div>' : ''}</div>`;
+    }).join('');
+    const hechos = ps.filter((p) => p.gl !== null).length;
+    document.getElementById('nota-historico').textContent = (hechos < ps.length ? `${hechos} de ${ps.length} partidos jugados. ` : '')
+      + 'Toca un resultado para ver los goleadores.';
+  }
+  document.getElementById('sel-hist').addEventListener('change', (ev) => {
+    jHist = Number(ev.target.value);
+    pintarHistorico(document.getElementById('equipo').value);
+  });
 
   // ESTADÍSTICAS DE JUGADORES DESDE data/actas.json (filtradas por el equipo elegido)
   let actasCache = null;
@@ -1145,7 +1147,7 @@ jornada,local,visitante,goles_local,goles_visitante
     }).join('') + '</ol>';
   }
 
-  document.getElementById('lista-jornada').addEventListener('click', async (ev) => {
+  async function abrirGoles(ev) {
     const b = ev.target.closest('button.abre');
     if (!b) return;
     const caja = b.closest('.pj').querySelector('.pj-goles');
@@ -1163,7 +1165,9 @@ jornada,local,visitante,goles_local,goles_visitante
         caja.innerHTML = '<p class="pj-goles-nada">No se pudieron cargar las actas.</p>';
       }
     }
-  });
+  }
+  document.getElementById('lista-jornada').addEventListener('click', abrirGoles);
+  document.getElementById('lista-historico').addEventListener('click', abrirGoles);
 
   async function leerActas() {
     if (actasCache) return actasCache;
