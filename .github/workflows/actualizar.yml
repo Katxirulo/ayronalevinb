@@ -1,0 +1,35 @@
+name: Actualizar resultados desde Web
+
+on:
+  # Lo lanza cron-job.org cada 15 min los días de partido y a las 20:23 a diario (y el botón manual).
+  # Cada ejecución hace una sola pasada y termina en 1-2 minutos: la frecuencia la marca cron-job.org.
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# solo una ejecución a la vez; si llega otra mientras una está en marcha, espera
+concurrency:
+  group: actualizar
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests beautifulsoup4 lxml
+      - name: Actualizar resultados, horarios y actas
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          python scripts/actualizar.py
+          git add index.html data/
+          if ! git diff --cached --quiet; then
+            git commit -m "Actualizar resultados y actas de partidos"
+            git pull --rebase --autostash && git push
+          fi
