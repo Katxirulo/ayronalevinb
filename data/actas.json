@@ -15161,7 +15161,50 @@
         ]
       }
     },
-    "goles": [],
+    "goles": [
+      {
+        "minuto": 11,
+        "jugador": "MARTIN FOMBELLIDA, MATEO",
+        "equipo": "Valle Lebaniego",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 14,
+        "jugador": "MARTIN FOMBELLIDA, MATEO",
+        "equipo": "Valle Lebaniego",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 16,
+        "jugador": "POSADA GONZÁLEZ, JAIRO",
+        "equipo": "Valle Lebaniego",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 34,
+        "jugador": "MARTIN FOMBELLIDA, MATEO",
+        "equipo": "Valle Lebaniego",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 45,
+        "jugador": "POSADA GONZÁLEZ, JAIRO",
+        "equipo": "Valle Lebaniego",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 53,
+        "jugador": "PABLOS PRIETO, HUGO",
+        "equipo": "Valle Lebaniego",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 59,
+        "jugador": "PARVANA, YANNIS RADU",
+        "equipo": "Valle Lebaniego",
+        "tipo": "normal"
+      }
+    ],
     "marcador": null
   }
 }
