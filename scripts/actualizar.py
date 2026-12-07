@@ -575,7 +575,12 @@ def revisar_jornadas(filas, cal, actas):
             cod = d.get("acta")
             # El acta se descarga si el partido ya debería haber terminado y no la tenemos completa,
             # o si es reciente (la federación a veces corrige el acta en las horas siguientes).
-            if cod and terminado and (not acta_completa(actas.get(cod)) or reciente):
+            # Un acta sin ningún gol se sigue pidiendo durante una semana: casi siempre es que la
+            # federación aún no ha cargado los goles (un 0-0 real se confirma con el marcador de la jornada).
+            previa = actas.get(cod)
+            sin_goles = bool(previa) and not previa.get("goles") and ini is not None \
+                and ahora - ini <= timedelta(days=7)
+            if cod and terminado and (not acta_completa(previa) or reciente or sin_goles):
                 try:
                     a = extraer_acta_partido(cod)
                 except Bloqueado:
@@ -596,6 +601,14 @@ def revisar_jornadas(filas, cal, actas):
             marcador = None
             if terminado and a and acta_completa(a) and cerrado:
                 r = resultado_desde_acta(a)
+                if r == [0, 0] and marcador_web != [0, 0]:
+                    # Acta sin goles y la jornada no confirma un 0-0: los goles aún no están cargados.
+                    print(f"  J{j} {l} - {v}: el acta no trae goles y la web no confirma 0-0; se queda sin resultado.")
+                    r = None
+                    if f[3] != "":
+                        cambios += 1
+                        print(f"  J{j} {l} - {v}: se quita {f[3]}-{f[4]} hasta tener los goles.")
+                        f[3], f[4] = "", ""
                 if r:
                     marcador = r if a["local"] == l else [r[1], r[0]]
                     if marcador_web and marcador_web != marcador:
