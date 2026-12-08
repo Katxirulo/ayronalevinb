@@ -15,7 +15,7 @@
 :root{
   color-scheme:light only;
   --fondo:#F2F3F7; --panel:#FFFFFF; --tinta:#1C1C1E; --tinta-2:#6E6E73; --linea:#E8E8ED;
-  --v:#2DB45A; --e:#A1A1A8; --d:#F0453A; --oro:#D4A017; --plata:#9AA3AD; --bronce:#B87333;
+  --v:#2DB45A; --e:#A1A1A8; --d:#F0453A; --oro:#D4A017; --plata:#9AA3AD; --bronce:#B87333; --otra:#7B5CC4;
   --club-1:#004D98; --club-2:#A50044; --club-txt:#fff;
   --texto:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,system-ui,sans-serif;
   --display:"Barlow Condensed",-apple-system,"SF Pro Display",system-ui,sans-serif;
@@ -87,7 +87,7 @@ h3{font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:var(--tint
 .tag.vivo{background:#FF3B30;color:#fff}
 .tag.vivo::before{content:"● ";animation:latido 1.4s infinite}
 @keyframes latido{50%{opacity:.3}}
-.tag.oro{background:var(--oro);color:#fff}.tag.plata{background:var(--plata);color:#fff}.tag.bronce{background:var(--bronce);color:#fff}
+.tag.oro{background:var(--oro);color:#fff}.tag.plata{background:var(--plata);color:#fff}.tag.bronce{background:var(--bronce);color:#fff}.tag.otra{background:var(--otra);color:#fff}
 
 /* Próximo */
 .proximo{display:grid;gap:8px}
@@ -108,7 +108,7 @@ tr.yo td{background:color-mix(in srgb,var(--club-1) 12%,transparent)}
 tr.yo td:first-child{border-radius:12px 0 0 12px}
 tr.yo td:last-child{border-radius:0 12px 12px 0}
 .zona{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:24px;border-radius:8px;font:700 13px var(--display);color:#fff;background:var(--e)}
-.zona.oro{background:var(--oro)}.zona.plata{background:var(--plata)}.zona.bronce{background:var(--bronce)}
+.zona.oro{background:var(--oro)}.zona.plata{background:var(--plata)}.zona.bronce{background:var(--bronce)}.zona.otra{background:var(--otra)}
 .leyenda{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--tinta-2);margin-top:10px}
 .leyenda i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 
@@ -225,6 +225,7 @@ footer a{color:inherit}
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const K = (s) => String(s ?? '').replace(/\s+/g, ' ').trim().toUpperCase();
+  const nomEq = (e) => K(e.nombre + (String(e.letra || '').trim() ? ' - ' + e.letra : ''));
   const num = (v) => (v === '' || v == null || !Number.isFinite(Number(v))) ? null : Number(v);
   const titulo = (s) => String(s ?? '').toLowerCase().replace(/(^|[\s\-.(])([a-záéíóúñü])/g, (m, a, b) => a + b.toUpperCase())
     .replace(/\b(Cd|Cf|Fc|Sd|Rs|Ud|Ad|Ca|Fe|Ak|Fk|Ce|Cde|Atl)\b/g, (m) => m.toUpperCase());
@@ -246,7 +247,7 @@ footer a{color:inherit}
     }
   }
 
-  const escudo = (n) => (CLUBES[K(n)] || {}).escudo || (D.equipos[K(n)] || {}).escudo || '';
+  const escudo = (n) => { const b = K(n).split(' - ')[0]; return (CLUBES[K(n)] || CLUBES[b] || {}).escudo || (D.equipos[K(n)] || D.equipos[b] || {}).escudo || ''; };
   const img = (n) => { const s = escudo(n); return s ? `<img src="${esc(s)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : '<img alt="" style="visibility:hidden">'; };
 
   const jugado = (p) => /finaliz/i.test(p.estado || '') && num(p.resultadoA) != null && num(p.resultadoB) != null;
@@ -270,7 +271,7 @@ footer a{color:inherit}
   function partidosGrupo(c, g) { return c.partidos.filter((p) => p.grupo === g.nombre); }
 
   function clasificar(c, g) {
-    const nombres = g.equipos.map((e) => K(e.nombre));
+    const nombres = g.equipos.map(nomEq);
     const ps = partidosGrupo(c, g);
     const jug = ps.filter(jugado);
     const T = new Map(nombres.map((n) => [n, Object.assign(stats(), {n})]));
@@ -348,7 +349,7 @@ footer a{color:inherit}
     }
     return z;
   }
-  const claseFase = (n) => /oro/i.test(n || '') ? 'oro' : /plata/i.test(n || '') ? 'plata' : /bronce/i.test(n || '') ? 'bronce' : '';
+  const claseFase = (n) => /oro/i.test(n || '') ? 'oro' : /plata/i.test(n || '') ? 'plata' : /bronce/i.test(n || '') ? 'bronce' : n ? 'otra' : '';
 
   function cacheClasif(c) {
     if (!c._cl) c._cl = c.grupos.map((g) => clasificar(c, g));
@@ -407,9 +408,9 @@ footer a{color:inherit}
   // ---------- Pintado ----------
   function aplicarColores() {
     const raiz = document.documentElement.style, cab = document.querySelector('.marcador').style;
-    const def = CLUBES[eq] || {};
+    const base = eq.split(' - ')[0], def = CLUBES[eq] || CLUBES[base] || {};
     let col = def.colores;
-    if (!col) { const c = (D.equipos[eq] || {}).color; col = c ? [c, null] : ['#1F6B3A', null]; }
+    if (!col) { const c = (D.equipos[eq] || D.equipos[base] || {}).color; col = c ? [c, null] : ['#1F6B3A', null]; }
     const rgb = (h) => { const m = /^#?([0-9a-f]{6})$/i.exec(h || ''); if (!m) return null; const n = parseInt(m[1], 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
     const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
     const contraste = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
@@ -486,11 +487,11 @@ footer a{color:inherit}
     cat = cats.find((c) => c.nombre === (cat && cat.nombre)) || cats.find((c) => c.nombre === (params.get('cat') || CAT_DEFECTO)) || cats[0];
     $('sel-cat').innerHTML = cats.map((c) => `<option ${c === cat ? 'selected' : ''}>${esc(c.nombre)}</option>`).join('');
 
-    const equipos = [...new Set(cat.grupos.flatMap((g) => g.equipos.map((e) => K(e.nombre))))].sort((a, b) => a.localeCompare(b, 'es'));
+    const equipos = [...new Set(cat.grupos.flatMap((g) => g.equipos.map(nomEq)))].sort((a, b) => a.localeCompare(b, 'es'));
     if (!eq || !equipos.includes(eq)) eq = equipos.includes(K(params.get('equipo') || '')) ? K(params.get('equipo')) : equipos.includes(EQ_DEFECTO) ? EQ_DEFECTO : equipos[0];
     $('sel-eq').innerHTML = equipos.map((n) => `<option value="${esc(n)}" ${n === eq ? 'selected' : ''}>${esc(titulo(n))}</option>`).join('');
 
-    const gi = cat.grupos.findIndex((g) => g.equipos.some((e) => K(e.nombre) === eq));
+    const gi = cat.grupos.findIndex((g) => g.equipos.some((e) => nomEq(e) === eq));
     const g = cat.grupos[gi];
     if (grupoVista == null || grupoVista >= cat.grupos.length) grupoVista = gi >= 0 ? gi : 0;
 
@@ -549,7 +550,7 @@ footer a{color:inherit}
   }
 
   function pintarGrupo() {
-    const gi = cat.grupos.findIndex((g) => g.equipos.some((e) => K(e.nombre) === eq));
+    const gi = cat.grupos.findIndex((g) => g.equipos.some((e) => nomEq(e) === eq));
     $('chips-grupos').innerHTML = cat.grupos.map((g, i) =>
       `<button class="chip${i === gi ? ' mio' : ''}" aria-pressed="${i === grupoVista}" data-g="${i}">${esc(g.nombre.replace(/^Grupo\s+/i, 'Grupo '))}</button>`).join('');
     const g = cat.grupos[grupoVista];
@@ -562,7 +563,7 @@ footer a{color:inherit}
     if (!fases.length) { $('chips-fases').innerHTML = ''; $('cuadro').innerHTML = '<p class="vacio">Esta categoría no tiene fase final.</p>'; return; }
     if (faseVista == null || !fases[faseVista]) {
       // por defecto, la fase en la que está (o estaría) el equipo
-      const gi = cat.grupos.findIndex((g) => g.equipos.some((e) => K(e.nombre) === eq));
+      const gi = cat.grupos.findIndex((g) => g.equipos.some((e) => nomEq(e) === eq));
       const pos = gi >= 0 ? cacheClasif(cat)[gi].orden.findIndex((t) => t.n === eq) : -1;
       const fz = zonas(cat)[`G${gi + 1}_${pos + 1}`];
       faseVista = Math.max(0, fases.findIndex((f) => f.nombre === fz));
