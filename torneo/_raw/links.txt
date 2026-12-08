@@ -1,0 +1,15 @@
+/assets/index-BOlfCLCy.css
+/cantabria-infinita/icons/apple-touch-icon.png
+/cantabria-infinita/icons/favicon-48.png
+/cantabria-infinita/manifest.webmanifest
+https://fonts.googleapis.com
+https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap
+https://fonts.gstatic.com
+https://www.torneosanbernabe.com/cantabria-infinita
+https://www.torneosanbernabe.com/de/cantabria-infinita-turnier
+https://www.torneosanbernabe.com/en/cantabria-infinita-tournament
+https://www.torneosanbernabe.com/fr/tournoi-cantabria-infinita
+https://www.torneosanbernabe.com/hu/cantabria-infinita-torna
+https://www.torneosanbernabe.com/it/torneo-cantabria-infinita
+https://www.torneosanbernabe.com/ja/cantabria-infinita-tournament
+https://www.torneosanbernabe.com/pt/torneio-cantabria-infinita
