@@ -18,10 +18,11 @@ def get(url, name):
 base = "https://www.torneosanbernabe.com/cantabria-infinita"
 r = get(base + "?dia=2026-12-08", "dia08.html")
 get(base, "base.html")
-get("https://www.torneosanbernabe.com/", "home.html")
+get("https://www.torneosanbernabe.com/api/data", "api_data.json")
+get("https://www.torneosanbernabe.com/backups/latest.json", "latest.json")
 if r is not None:
     srcs = re.findall(r'<script[^>]+src="([^"]+)"', r.text)
-    for i, s in enumerate(srcs[:25]):
+    for i, s in enumerate([]):
         u = urljoin(r.url, s)
         if "googletagmanager" in u or "analytics" in u: continue
         get(u, f"js{i}.js")
