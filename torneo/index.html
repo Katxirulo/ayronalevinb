@@ -349,6 +349,18 @@ footer a{color:inherit}
     }
     return z;
   }
+  // equipo -> fase en la que jugaría (cruces oficiales si ya están, si no calculados)
+  function faseDeEquipos(c) {
+    if (c._fz) return c._fz;
+    const m = new Map();
+    for (const f of c.fasesEliminatorias || []) for (const r of f.rondas || []) for (const p of r.partidos || []) for (const lad of ['A', 'B']) {
+      const seed = p['equipo' + lad + 'Seed'];
+      if (!seed || seed === 'AUTO') continue;
+      const n = K(p['equipo' + lad]) || resolverSeed(c, seed).nombre;
+      if (n && !m.has(n)) m.set(n, f.nombre);
+    }
+    return (c._fz = m);
+  }
   const claseFase = (n) => /oro/i.test(n || '') ? 'oro' : /plata/i.test(n || '') ? 'plata' : /bronce/i.test(n || '') ? 'bronce' : n ? 'otra' : '';
 
   function cacheClasif(c) {
@@ -367,7 +379,7 @@ footer a{color:inherit}
     if (m) {
       const pos = +m[1], n = +m[2];
       const cand = cl.map((g) => g.orden[pos - 1]).filter(Boolean)
-        .sort((a, b) => (b.pts / (b.pj || 1)) - (a.pts / (a.pj || 1)) || (b.dg / (b.pj || 1)) - (a.dg / (a.pj || 1)) || (b.gf / (b.pj || 1)) - (a.gf / (a.pj || 1)));
+        .sort((a, b) => b.pts - a.pts || b.dg - a.dg || b.gf - a.gf); // criterio de la organización: puntos, DG, GF
       const t = cand[n - 1];
       return {nombre: t && t.pj ? t.n : null, prov: !cl.every((g) => g.terminado), etq: `${n}º mejor ${pos}º`};
     }
@@ -451,15 +463,15 @@ footer a{color:inherit}
   }
 
   function tablaGrupo(c, gi) {
-    const cl = cacheClasif(c)[gi], z = zonas(c);
+    const cl = cacheClasif(c)[gi], fz = faseDeEquipos(c);
     const filas = cl.orden.map((t, i) => {
-      const fase = z[`G${gi + 1}_${i + 1}`] || '';
+      const fase = fz.get(t.n) || '';
       return `<tr class="${t.n === eq ? 'yo' : ''}">
         <td><span class="zona ${claseFase(fase)}" title="${esc(fase)}">${i + 1}</span></td>
         <td class="nom">${img(t.n)}<span>${esc(titulo(t.n))}</span></td>
         <td>${t.pj}</td><td>${t.v}</td><td>${t.e}</td><td>${t.d}</td><td>${t.gf}:${t.gc}</td><td>${t.dg > 0 ? '+' : ''}${t.dg}</td><td class="pts">${t.pts}</td></tr>`;
     }).join('');
-    const fases = [...new Set(Object.values(z))];
+    const fases = [...new Set((c.fasesEliminatorias || []).map((f) => f.nombre))];
     return `<div class="desliza"><table><thead><tr><th>#</th><th>Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>Goles</th><th>DG</th><th>Pts</th></tr></thead><tbody>${filas}</tbody></table></div>
       <div class="leyenda">${fases.map((f) => `<span><i style="background:var(--${claseFase(f) || 'e'})"></i>${esc(f)}</span>`).join('')}
       <span>${cl.jugados}/${cl.total} jugados${cl.terminado ? ' · grupo terminado' : ''}</span></div>`;
@@ -483,7 +495,7 @@ footer a{color:inherit}
   function pintarTodo() {
     if (!D) return;
     const cats = D.categorias;
-    D.categorias.forEach((c) => delete c._cl);
+    D.categorias.forEach((c) => { delete c._cl; delete c._fz; });
     cat = cats.find((c) => c.nombre === (cat && cat.nombre)) || cats.find((c) => c.nombre === (params.get('cat') || CAT_DEFECTO)) || cats[0];
     $('sel-cat').innerHTML = cats.map((c) => `<option ${c === cat ? 'selected' : ''}>${esc(c.nombre)}</option>`).join('');
 
@@ -508,7 +520,7 @@ footer a{color:inherit}
     const cl = gi >= 0 ? cacheClasif(cat)[gi] : null;
     const pos = cl ? cl.orden.findIndex((t) => t.n === eq) : -1;
     const st = cl && pos >= 0 ? cl.orden[pos] : stats();
-    const z = zonas(cat), faseZona = z[`G${gi + 1}_${pos + 1}`] || '';
+    const faseZona = faseDeEquipos(cat).get(eq) || '';
     const mios = partidosDeEquipo(cat);
     const racha = mios.grupo.filter((x) => jugado(x.p)).map((x) => {
       const yoA = K(x.p.equipoA) === eq, gf = num(yoA ? x.p.resultadoA : x.p.resultadoB), gc = num(yoA ? x.p.resultadoB : x.p.resultadoA);
@@ -564,8 +576,7 @@ footer a{color:inherit}
     if (faseVista == null || !fases[faseVista]) {
       // por defecto, la fase en la que está (o estaría) el equipo
       const gi = cat.grupos.findIndex((g) => g.equipos.some((e) => nomEq(e) === eq));
-      const pos = gi >= 0 ? cacheClasif(cat)[gi].orden.findIndex((t) => t.n === eq) : -1;
-      const fz = zonas(cat)[`G${gi + 1}_${pos + 1}`];
+      const fz = faseDeEquipos(cat).get(eq);
       faseVista = Math.max(0, fases.findIndex((f) => f.nombre === fz));
     }
     $('chips-fases').innerHTML = fases.map((f, i) => `<button class="chip" aria-pressed="${i === faseVista}" data-f="${i}">${esc(f.nombre)}</button>`).join('');
