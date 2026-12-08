@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ayron CF · Torneo Cantabria Infinita</title>
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#004D98">
+<meta name="description" content="Resultados en directo, clasificación de grupos y cuadro final del Torneo Cantabria Infinita (San Bernabé).">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏆</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light only;
+  --fondo:#F2F3F7; --panel:#FFFFFF; --tinta:#1C1C1E; --tinta-2:#6E6E73; --linea:#E8E8ED;
+  --v:#2DB45A; --e:#A1A1A8; --d:#F0453A; --oro:#D4A017; --plata:#9AA3AD; --bronce:#B87333;
+  --club-1:#004D98; --club-2:#A50044; --club-txt:#fff;
+  --texto:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,system-ui,sans-serif;
+  --display:"Barlow Condensed",-apple-system,"SF Pro Display",system-ui,sans-serif;
+  --radio:22px; --sombra:0 1px 2px rgba(0,0,0,.04),0 6px 22px rgba(15,23,42,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);font-family:var(--texto);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;letter-spacing:-.01em;padding-bottom:env(safe-area-inset-bottom,0px)}
+.envoltura{max-width:1040px;margin-inline:auto;padding:0 14px 40px}
+
+/* Cabecera */
+.marcador{background:var(--club-1);padding:calc(18px + env(safe-area-inset-top,0px)) 14px 24px;position:relative;overflow:hidden;border-radius:0 0 32px 32px}
+.marcador::after{content:"";position:absolute;inset:0 -60%;pointer-events:none;
+  background:repeating-linear-gradient(100deg,rgba(0,0,0,.20) 0px,rgba(0,0,0,.04) 70px,rgba(255,255,255,.16) 140px,rgba(0,0,0,.04) 210px,rgba(0,0,0,.20) 280px);
+  animation:pliegue 4.5s linear infinite}
+@keyframes pliegue{from{transform:translateX(0)}to{transform:translateX(280px)}}
+@media (prefers-reduced-motion:reduce){.marcador::after{animation:none}}
+.marcador .interior{max-width:1040px;margin-inline:auto;position:relative;z-index:1}
+.fila-sup{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pildora,select.sel{font:600 14px var(--texto);border-radius:999px;border:0;padding:7px 14px;background:rgba(255,255,255,.92);color:#1C1C1E;box-shadow:0 1px 3px rgba(0,0,0,.12);max-width:100%}
+.pildora{font-size:13px}
+.identidad{display:inline-flex;align-items:center;gap:14px;margin-top:12px;background:rgba(255,255,255,.93);padding:12px 20px 12px 12px;border-radius:24px;max-width:100%;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.identidad .textos{min-width:0}
+.escudo{width:clamp(56px,16vw,84px);height:clamp(56px,16vw,84px);object-fit:contain;flex:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(32px,9vw,60px);line-height:.95;margin:0;text-transform:uppercase;overflow-wrap:anywhere}
+.actualizado{font-size:13px;color:#6E6E73;margin:4px 0 0}
+.cifras{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.cifra{background:rgba(255,255,255,.93);border-radius:18px;padding:10px 12px;box-shadow:0 4px 16px rgba(0,0,0,.12);min-width:0}
+.cifra .et{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#6E6E73}
+.cifra .val{font-family:var(--display);font-weight:700;font-size:36px;line-height:1.05;font-variant-numeric:tabular-nums}
+.cifra .sub{font-size:12px;color:#6E6E73;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.racha{display:flex;gap:4px;margin-top:4px}
+.ficha{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;font:700 13px var(--display);color:#fff}
+.ficha.V{background:var(--v)}.ficha.E{background:var(--e)}.ficha.D{background:var(--d)}
+
+/* Bloques */
+.bloque{background:var(--panel);border-radius:var(--radio);box-shadow:var(--sombra);padding:18px 16px;margin-top:16px;min-width:0}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 16px}
+h2{font-weight:700;font-size:20px;letter-spacing:-.02em;margin:0;line-height:1.15}
+h3{font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:var(--tinta-2);margin:16px 0 8px}
+.nota{font-size:13px;color:var(--tinta-2);margin:4px 0 12px}
+.cabecera{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+
+/* Selector de grupos / fases */
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font:700 14px var(--texto);min-height:36px;padding:7px 14px;border-radius:12px;cursor:pointer;
+  border:1.5px solid color-mix(in srgb,var(--club-1) 35%,#fff);background:color-mix(in srgb,var(--club-1) 8%,#fff);color:color-mix(in srgb,var(--club-1) 75%,#000)}
+.chip[aria-pressed=true]{background:var(--club-1);border-color:var(--club-1);color:var(--club-txt)}
+.chip.mio{box-shadow:inset 0 -3px 0 var(--club-2)}
+
+/* Partidos */
+.lista{display:grid;gap:8px}
+.pj{display:grid;grid-template-columns:52px 1fr auto 1fr;align-items:center;gap:8px;border-radius:16px;background:color-mix(in srgb,var(--tinta) 3.5%,transparent);padding:10px 12px}
+.pj.yo{box-shadow:inset 0 0 0 2px var(--club-1)}
+.pj .hora{font:700 18px var(--display);color:var(--tinta-2);line-height:1}
+.pj .hora small{display:block;font:500 11px var(--texto);margin-top:3px}
+.pj .eq{display:flex;align-items:center;gap:6px;min-width:0;font-weight:600;font-size:14px}
+.pj .eq span{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.2}
+.pj .eq.b{flex-direction:row-reverse;text-align:right}
+.pj .eq img{width:26px;height:26px;object-fit:contain;flex:none}
+.pj .eq.gana{font-weight:800}
+.pj .eq.pierde{color:var(--tinta-2);font-weight:500}
+.res{font:700 22px var(--display);background:#1C1C1E;color:#fff;border-radius:10px;padding:3px 10px;min-width:58px;text-align:center;font-variant-numeric:tabular-nums;line-height:1.1}
+.res.pend{background:none;color:var(--tinta-2);font:600 15px var(--texto)}
+.res.vivo{background:#FF3B30}
+.res small{display:block;font:500 11px var(--texto);opacity:.85}
+.pj .lugar{grid-column:2/-1;font-size:12px;color:var(--tinta-2);margin-top:-2px}
+.tag{display:inline-block;font:700 11px var(--texto);text-transform:uppercase;letter-spacing:.04em;border-radius:6px;padding:2px 7px;background:color-mix(in srgb,var(--tinta) 8%,transparent);color:var(--tinta-2)}
+.tag.vivo{background:#FF3B30;color:#fff}
+.tag.vivo::before{content:"● ";animation:latido 1.4s infinite}
+@keyframes latido{50%{opacity:.3}}
+.tag.oro{background:var(--oro);color:#fff}.tag.plata{background:var(--plata);color:#fff}.tag.bronce{background:var(--bronce);color:#fff}
+
+/* Próximo */
+.proximo{display:grid;gap:8px}
+.cruce{font-family:var(--display);font-size:28px;font-weight:700;line-height:1.1}
+.cruce small{display:block;font:400 14px var(--texto);color:var(--tinta-2);margin-top:4px}
+
+/* Tablas */
+.desliza{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--tinta-2);text-align:right;padding:7px 6px;border-bottom:1px solid var(--linea);white-space:nowrap}
+td{text-align:right;padding:9px 6px;border-bottom:1px solid var(--linea)}
+th:nth-child(2),td:nth-child(2){text-align:left}
+tbody tr:last-child td{border-bottom:0}
+td.nom{display:flex;align-items:center;gap:8px;font-weight:600;min-width:150px}
+td.nom img{width:22px;height:22px;object-fit:contain}
+td.pts{font-weight:800}
+tr.yo td{background:color-mix(in srgb,var(--club-1) 12%,transparent)}
+tr.yo td:first-child{border-radius:12px 0 0 12px}
+tr.yo td:last-child{border-radius:0 12px 12px 0}
+.zona{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:24px;border-radius:8px;font:700 13px var(--display);color:#fff;background:var(--e)}
+.zona.oro{background:var(--oro)}.zona.plata{background:var(--plata)}.zona.bronce{background:var(--bronce)}
+.leyenda{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--tinta-2);margin-top:10px}
+.leyenda i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+/* Cuadro */
+.cuadro{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:12px;overflow-x:auto;padding-bottom:6px}
+.ronda h4{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--tinta-2)}
+.ronda .lista{gap:10px}
+.ko{border-radius:14px;background:color-mix(in srgb,var(--tinta) 3.5%,transparent);padding:8px 10px;font-size:13.5px}
+.ko.yo{box-shadow:inset 0 0 0 2px var(--club-1)}
+.ko .fila{display:flex;align-items:center;gap:6px;justify-content:space-between;padding:3px 0}
+.ko .fila .n{display:flex;align-items:center;gap:6px;min-width:0;font-weight:600}
+.ko .fila .n span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ko .fila .n img{width:20px;height:20px;object-fit:contain;flex:none}
+.ko .fila .n.prov{color:var(--tinta-2);font-weight:500;font-style:italic}
+.ko .fila .g{font:700 17px var(--display);min-width:22px;text-align:right}
+.ko .fila.gana .n{font-weight:800}
+.ko .meta{font-size:11.5px;color:var(--tinta-2);margin-top:2px}
+
+button.boton{font:600 13px var(--texto);padding:7px 14px;border-radius:999px;border:0;background:color-mix(in srgb,var(--tinta) 7%,transparent);color:var(--tinta);cursor:pointer}
+button.boton:focus-visible,select:focus-visible,.chip:focus-visible{outline:3px solid #FFD60A;outline-offset:2px}
+.vacio{color:var(--tinta-2);font-size:14px;padding:6px 2px}
+footer{font-size:12.5px;color:var(--tinta-2);margin-top:20px;text-align:center}
+footer a{color:inherit}
+.error{background:#FFF1F0;color:#B42318;border-radius:14px;padding:10px 14px;margin-top:14px;font-size:14px}
+
+@media (max-width:560px){
+  .identidad{padding:10px 14px 10px 10px;gap:10px}
+  .cifras{grid-template-columns:repeat(2,1fr);gap:8px}
+  .cifra .val{font-size:30px}
+  .pj{grid-template-columns:44px 1fr auto 1fr;gap:6px;padding:9px 10px}
+  .pj .eq{font-size:13px}
+  .pj .eq img{width:22px;height:22px}
+  .res{font-size:20px;min-width:50px;padding:3px 7px}
+  .cruce{font-size:23px}
+}
+</style>
+</head>
+<body>
+<header class="marcador">
+  <div class="interior">
+    <div class="fila-sup">
+      <select class="sel" id="sel-cat" aria-label="Categoría"></select>
+      <select class="sel" id="sel-eq" aria-label="Equipo"></select>
+    </div>
+    <div class="identidad">
+      <img class="escudo" id="escudo" alt="" hidden>
+      <div class="textos">
+        <h1 id="nombre">Cargando…</h1>
+        <p class="actualizado" id="subtitulo">Torneo Cantabria Infinita</p>
+      </div>
+    </div>
+    <div class="cifras" id="cifras"></div>
+  </div>
+</header>
+
+<main class="envoltura">
+  <div id="aviso"></div>
+
+  <section class="bloque" id="b-proximo"></section>
+
+  <div class="rejilla">
+    <section class="bloque">
+      <div class="cabecera"><h2 id="t-mios">Partidos</h2></div>
+      <div class="lista" id="mios"></div>
+    </section>
+    <section class="bloque">
+      <div class="cabecera"><h2 id="t-migrupo">Clasificación</h2></div>
+      <div id="migrupo"></div>
+    </section>
+  </div>
+
+  <section class="bloque">
+    <h2>Grupos</h2>
+    <p class="nota">Toca un grupo para ver su clasificación y sus partidos.</p>
+    <div class="chips" id="chips-grupos"></div>
+    <div class="rejilla">
+      <div><h3>Clasificación</h3><div id="g-tabla"></div></div>
+      <div><h3>Partidos</h3><div class="lista" id="g-partidos"></div></div>
+    </div>
+  </section>
+
+  <section class="bloque">
+    <h2>Fase final</h2>
+    <p class="nota">Cruces calculados con la clasificación actual. En cursiva, provisionales hasta que acabe el grupo.</p>
+    <div class="chips" id="chips-fases"></div>
+    <div class="cuadro" id="cuadro"></div>
+  </section>
+
+  <footer>
+    <span id="pie">Datos de torneosanbernabe.com</span> · se actualiza solo cada 5 min ·
+    <button class="boton" id="btn-act">Actualizar ahora</button>
+    <br><a href="https://www.torneosanbernabe.com/cantabria-infinita" target="_blank" rel="noopener">Web oficial del torneo</a> ·
+    <a href="../">Panel del Ayron (liga)</a>
+  </footer>
+</main>
+
+<script>
+(() => {
+  const CAT_DEFECTO = 'Alevín 2015';
+  const EQ_DEFECTO = 'AYRON CF';
+  const REFRESCO = 5 * 60 * 1000;
+
+  // Colores conocidos (el resto se calcula del escudo)
+  const CLUBES = {
+    'AYRON CF':          {colores: ['#004D98', '#A50044'], patron: 'rayas', escudo: '../escudos/ayron.png'},
+    'CD AMISTAD SNIACE': {colores: ['#C8102E', null]},
+    'CD MARINA SPORT':   {colores: ['#1E4FA3', '#FFFFFF'], patron: 'rayas'},
+    'RS GIMNASTICA':     {colores: ['#1F5AA6', '#FFFFFF'], patron: 'rayas'},
+    'REAL RACING CLUB':  {colores: ['#FFFFFF', '#00843D'], patron: 'mitad'},
+  };
+  const CRITERIOS = ['directo', 'dg', 'gf', 'gc', 'golaverajeImplicados', 'tarjetas'];
+  const CRITERIOS_3 = ['directo', 'dg', 'gf', 'gc', 'primerGol', 'penaltisDirecto', 'tarjetas'];
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  const K = (s) => String(s ?? '').replace(/\s+/g, ' ').trim().toUpperCase();
+  const num = (v) => (v === '' || v == null || !Number.isFinite(Number(v))) ? null : Number(v);
+  const titulo = (s) => String(s ?? '').toLowerCase().replace(/(^|[\s\-.(])([a-záéíóúñü])/g, (m, a, b) => a + b.toUpperCase())
+    .replace(/\b(Cd|Cf|Fc|Sd|Rs|Ud|Ad|Ca|Fe|Ak|Fk|Ce|Cde|Atl)\b/g, (m) => m.toUpperCase());
+
+  const params = new URLSearchParams(location.search);
+  let D = null, cat = null, eq = null, grupoVista = null, faseVista = null, ultimaComprobacion = null;
+
+  // ---------- Datos ----------
+  async function cargar() {
+    try {
+      const r = await fetch('data/torneo.json?v=' + Date.now(), {cache: 'no-store'});
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      D = await r.json();
+      ultimaComprobacion = new Date();
+      $('aviso').innerHTML = '';
+      pintarTodo();
+    } catch (e) {
+      $('aviso').innerHTML = `<div class="error">No se han podido cargar los datos (${esc(e.message)}). Se reintentará en unos minutos.</div>`;
+    }
+  }
+
+  const escudo = (n) => (CLUBES[K(n)] || {}).escudo || (D.equipos[K(n)] || {}).escudo || '';
+  const img = (n) => { const s = escudo(n); return s ? `<img src="${esc(s)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : '<img alt="" style="visibility:hidden">'; };
+
+  const jugado = (p) => /finaliz/i.test(p.estado || '') && num(p.resultadoA) != null && num(p.resultadoB) != null;
+  function enJuego(p) {
+    if (/juego|directo|curso/i.test(p.estado || '')) return true;
+    if (jugado(p) || !p.fecha || !p.horaInicio) return false;
+    const ini = new Date(`${p.fecha}T${p.horaInicio}:00`), fin = new Date(`${p.fecha}T${p.horaFin || p.horaInicio}:00`);
+    if (!p.horaFin) fin.setMinutes(fin.getMinutes() + 25);
+    const ahora = new Date();
+    return ahora >= ini && ahora <= new Date(fin.getTime() + 10 * 60000);
+  }
+  const ordenHora = (a, b) => `${a.fecha} ${a.horaInicio}`.localeCompare(`${b.fecha} ${b.horaInicio}`);
+  const diaCorto = (f) => { if (!f) return ''; const d = new Date(f + 'T12:00:00'); return d.toLocaleDateString('es-ES', {weekday: 'short', day: 'numeric'}); };
+
+  // ---------- Clasificación (reglamento Cantabria Infinita) ----------
+  function stats() { return {pj: 0, v: 0, e: 0, d: 0, gf: 0, gc: 0, dg: 0, pts: 0, am: 0, ro: 0}; }
+  function sumar(s, gf, gc) {
+    s.pj++; s.gf += gf; s.gc += gc; s.dg = s.gf - s.gc;
+    if (gf > gc) { s.v++; s.pts += 3; } else if (gf === gc) { s.e++; s.pts += 1; } else s.d++;
+  }
+  function partidosGrupo(c, g) { return c.partidos.filter((p) => p.grupo === g.nombre); }
+
+  function clasificar(c, g) {
+    const nombres = g.equipos.map((e) => K(e.nombre));
+    const ps = partidosGrupo(c, g);
+    const jug = ps.filter(jugado);
+    const T = new Map(nombres.map((n) => [n, Object.assign(stats(), {n})]));
+    for (const p of jug) {
+      const a = T.get(K(p.equipoA)), b = T.get(K(p.equipoB));
+      if (!a || !b) continue;
+      sumar(a, num(p.resultadoA), num(p.resultadoB)); sumar(b, num(p.resultadoB), num(p.resultadoA));
+      a.am += num(p.amarillasA) || 0; b.am += num(p.amarillasB) || 0; a.ro += num(p.rojasA) || 0; b.ro += num(p.rojasB) || 0;
+    }
+    const lista = [...T.values()];
+    const crit = (c.criteriosDesempate && c.criteriosDesempate.length) ? c.criteriosDesempate : (nombres.length === 3 ? CRITERIOS_3 : CRITERIOS);
+    const entre = (set) => jug.filter((p) => set.has(K(p.equipoA)) && set.has(K(p.equipoB)));
+
+    function valor(criterio, grupoEmp) {
+      const set = new Set(grupoEmp.map((t) => t.n));
+      const mini = entre(set);
+      switch (criterio) {
+        case 'directo': case 'golaverajeImplicados': {
+          const necesarios = grupoEmp.length * (grupoEmp.length - 1) / 2;
+          if (!mini.length || (grupoEmp.length > 2 && mini.length < necesarios)) return grupoEmp.map(() => [0]);
+          const M = new Map(grupoEmp.map((t) => [t.n, stats()]));
+          for (const p of mini) { sumar(M.get(K(p.equipoA)), num(p.resultadoA), num(p.resultadoB)); sumar(M.get(K(p.equipoB)), num(p.resultadoB), num(p.resultadoA)); }
+          return grupoEmp.map((t) => criterio === 'directo' ? [M.get(t.n).pts] : [M.get(t.n).dg, M.get(t.n).gf]);
+        }
+        case 'dg': return grupoEmp.map((t) => [t.dg]);
+        case 'gf': return grupoEmp.map((t) => [t.gf]);
+        case 'gc': return grupoEmp.map((t) => [-t.gc]);
+        case 'primerGol': case 'penaltisDirecto': {
+          const cuenta = new Map(grupoEmp.map((t) => [t.n, 0]));
+          for (const p of mini) {
+            let l = null;
+            if (criterio === 'primerGol') l = String(p.primerGol || '').trim() || null;
+            else if (num(p.resultadoA) === 0 && num(p.resultadoB) === 0 && num(p.penaltisA) != null && num(p.penaltisB) != null && num(p.penaltisA) !== num(p.penaltisB)) l = num(p.penaltisA) > num(p.penaltisB) ? 'A' : 'B';
+            if (l === 'A' || l === 'B') { const n = K(l === 'A' ? p.equipoA : p.equipoB); cuenta.set(n, (cuenta.get(n) || 0) + 1); }
+          }
+          return grupoEmp.map((t) => [cuenta.get(t.n) || 0]);
+        }
+        case 'tarjetas': return grupoEmp.map((t) => [-t.ro, -t.am]);
+        default: return grupoEmp.map(() => [0]);
+      }
+    }
+    const cmpVec = (a, b) => { for (let i = 0; i < Math.max(a.length, b.length); i++) { const d = (b[i] || 0) - (a[i] || 0); if (d) return d; } return 0; };
+
+    function ordenar(grupoEmp, desde) {
+      if (grupoEmp.length <= 1 || desde >= crit.length) return [...grupoEmp].sort((a, b) => a.n.localeCompare(b.n, 'es'));
+      const vals = valor(crit[desde], grupoEmp);
+      const idx = grupoEmp.map((t, i) => i).sort((i, j) => cmpVec(vals[i], vals[j]));
+      const res = []; let bloque = [idx[0]];
+      for (let k = 1; k <= idx.length; k++) {
+        if (k < idx.length && cmpVec(vals[idx[k]], vals[bloque[0]]) === 0) { bloque.push(idx[k]); continue; }
+        const sub = bloque.map((i) => grupoEmp[i]);
+        // si el criterio no separa a nadie, se pasa al siguiente; si separa, se reinicia con los que siguen empatados
+        res.push(...(sub.length === grupoEmp.length ? ordenar(sub, desde + 1) : ordenar(sub, sub.length < grupoEmp.length && sub.length > 1 ? 0 : desde + 1)));
+        if (k < idx.length) bloque = [idx[k]];
+      }
+      return res;
+    }
+
+    const porPts = new Map();
+    for (const t of lista) { if (!porPts.has(t.pts)) porPts.set(t.pts, []); porPts.get(t.pts).push(t); }
+    const orden = [...porPts.keys()].sort((a, b) => b - a).flatMap((p) => ordenar(porPts.get(p), 0));
+    const terminado = ps.length > 0 && ps.every(jugado);
+    return {orden, terminado, total: ps.length, jugados: jug.length};
+  }
+
+  // ---------- Zonas y cruces ----------
+  function zonas(c) {
+    // Gk_p -> fase (Oro/Plata/Bronce/...) según los cruces de la primera ronda
+    const z = {};
+    for (const f of c.fasesEliminatorias || []) {
+      for (const r of f.rondas || []) for (const p of r.partidos || []) for (const s of [p.equipoASeed, p.equipoBSeed]) {
+        const m = /^G(\d+)_(\d+)$/.exec(s || ''); if (m && !z[s]) z[s] = f.nombre;
+        const m2 = /^P(\d+)_(\d+)$/.exec(s || ''); if (m2) z['P' + m2[1]] = z['P' + m2[1]] || f.nombre;
+      }
+    }
+    return z;
+  }
+  const claseFase = (n) => /oro/i.test(n || '') ? 'oro' : /plata/i.test(n || '') ? 'plata' : /bronce/i.test(n || '') ? 'bronce' : '';
+
+  function cacheClasif(c) {
+    if (!c._cl) c._cl = c.grupos.map((g) => clasificar(c, g));
+    return c._cl;
+  }
+  function resolverSeed(c, seed) {
+    const cl = cacheClasif(c);
+    let m = /^G(\d+)_(\d+)$/.exec(seed || '');
+    if (m) {
+      const g = cl[+m[1] - 1], t = g && g.orden[+m[2] - 1];
+      const etq = `${m[2]}º ${(c.grupos[+m[1] - 1] || {}).nombre || 'Grupo ' + m[1]}`;
+      return {nombre: t && g.jugados ? t.n : null, prov: !(g && g.terminado), etq};
+    }
+    m = /^P(\d+)_(\d+)$/.exec(seed || '');
+    if (m) {
+      const pos = +m[1], n = +m[2];
+      const cand = cl.map((g) => g.orden[pos - 1]).filter(Boolean)
+        .sort((a, b) => (b.pts / (b.pj || 1)) - (a.pts / (a.pj || 1)) || (b.dg / (b.pj || 1)) - (a.dg / (a.pj || 1)) || (b.gf / (b.pj || 1)) - (a.gf / (a.pj || 1)));
+      const t = cand[n - 1];
+      return {nombre: t && t.pj ? t.n : null, prov: !cl.every((g) => g.terminado), etq: `${n}º mejor ${pos}º`};
+    }
+    return {nombre: null, prov: true, etq: ''};
+  }
+  function ganadorKO(p, A, B) {
+    const ga = num(p.golesA), gb = num(p.golesB);
+    if (ga == null || gb == null || !A || !B) return null;
+    if (ga !== gb) return ga > gb ? A : B;
+    const pa = num(p.penalesA), pb = num(p.penalesB);
+    if (pa != null && pb != null && pa !== pb) return pa > pb ? A : B;
+    return null;
+  }
+  function cuadroFase(c, f) {
+    const rondas = [...(f.rondas || [])].reverse(); // de la primera a la final
+    const salida = [];
+    rondas.forEach((r, ri) => {
+      const fila = (r.partidos || []).map((p, pi) => {
+        const lado = (lad) => {
+          const nombre = K(p['equipo' + lad]), seed = p['equipo' + lad + 'Seed'];
+          if (nombre) return {nombre, prov: false, etq: ''};
+          if (seed && seed !== 'AUTO') return resolverSeed(c, seed);
+          const prev = salida[ri - 1];
+          if (prev) {
+            const o = prev[pi * 2 + (lad === 'A' ? 0 : 1)];
+            if (o) return o.ganador ? {nombre: o.ganador, prov: false, etq: ''} : {nombre: null, prov: true, etq: `Ganador ${r.nombre === 'Final' ? 'semi' : 'partido'} ${pi * 2 + (lad === 'A' ? 1 : 2)}`};
+          }
+          return {nombre: null, prov: true, etq: 'Por decidir'};
+        };
+        const A = lado('A'), B = lado('B');
+        return {p, A, B, ganador: (!A.prov && !B.prov) ? ganadorKO(p, A.nombre, B.nombre) : null};
+      });
+      salida.push(fila);
+    });
+    return rondas.map((r, i) => ({nombre: r.nombre, partidos: salida[i]}));
+  }
+
+  // ---------- Pintado ----------
+  function aplicarColores() {
+    const raiz = document.documentElement.style, cab = document.querySelector('.marcador').style;
+    const def = CLUBES[eq] || {};
+    let col = def.colores;
+    if (!col) { const c = (D.equipos[eq] || {}).color; col = c ? [c, null] : ['#1F6B3A', null]; }
+    const rgb = (h) => { const m = /^#?([0-9a-f]{6})$/i.exec(h || ''); if (!m) return null; const n = parseInt(m[1], 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+    const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+    const contraste = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    const c1 = rgb(col[0]), c2 = rgb(col[1]);
+    const a = col[0], b = col[1] || col[0], ancho = Math.round(Math.min(80, Math.max(36, innerWidth * 0.07)));
+    let fondo = a;
+    if (def.patron === 'rayas') fondo = `repeating-linear-gradient(90deg, ${a} 0 ${ancho}px, ${b} ${ancho}px ${2 * ancho}px)`;
+    else if (def.patron === 'mitad') fondo = `linear-gradient(90deg, ${a} 0 50%, ${b} 50%)`;
+    cab.setProperty('background', fondo);
+    // color de los controles: si el principal es muy claro, se usa el secundario
+    let ctrl = c1; if (lum(c1) > 0.75 && c2) ctrl = c2; if (lum(ctrl) > 0.75) ctrl = [31, 107, 58];
+    const txt = contraste(ctrl, [255, 255, 255]) >= contraste(ctrl, [23, 32, 26]) ? [255, 255, 255] : [23, 32, 26];
+    const acento = c2 && contraste(ctrl, c2) >= 2 ? c2 : txt;
+    const css = (c) => `rgb(${c.join(',')})`;
+    raiz.setProperty('--club-1', css(ctrl)); raiz.setProperty('--club-2', css(acento)); raiz.setProperty('--club-txt', css(txt));
+    document.querySelector('meta[name=theme-color]').setAttribute('content', a);
+  }
+
+  function filaPartido(p, opts = {}) {
+    const A = opts.A ?? K(p.equipoA), B = opts.B ?? K(p.equipoB);
+    const fin = jugado(p), vivo = !fin && enJuego(p);
+    const ga = num(p.resultadoA), gb = num(p.resultadoB);
+    let clsA = '', clsB = '';
+    if (fin && ga !== gb) { clsA = ga > gb ? 'gana' : 'pierde'; clsB = ga > gb ? 'pierde' : 'gana'; }
+    const pen = (num(p.penaltisA) != null && num(p.penaltisB) != null && (num(p.penaltisA) || num(p.penaltisB))) ? `<small>pen. ${p.penaltisA}-${p.penaltisB}</small>` : '';
+    const res = fin ? `<div class="res">${ga}-${gb}${pen}</div>`
+      : vivo ? `<div class="res vivo">${ga != null && gb != null ? ga + '-' + gb : 'VIVO'}<small>en juego</small></div>`
+      : `<div class="res pend">vs</div>`;
+    const yo = A === eq || B === eq;
+    const nom = (n) => esc(titulo(n));
+    return `<div class="pj${yo ? ' yo' : ''}">
+      <div class="hora">${esc(p.horaInicio || '')}<small>${esc(diaCorto(p.fecha))}</small></div>
+      <div class="eq ${clsA}">${img(A)}<span>${nom(A)}</span></div>
+      ${res}
+      <div class="eq b ${clsB}">${img(B)}<span>${nom(B)}</span></div>
+      <div class="lugar">${opts.etiqueta ? opts.etiqueta + ' · ' : ''}${esc(p.sede || '')}${p.campo ? ' · campo ' + esc(p.campo) : ''}</div>
+    </div>`;
+  }
+
+  function tablaGrupo(c, gi) {
+    const cl = cacheClasif(c)[gi], z = zonas(c);
+    const filas = cl.orden.map((t, i) => {
+      const fase = z[`G${gi + 1}_${i + 1}`] || '';
+      return `<tr class="${t.n === eq ? 'yo' : ''}">
+        <td><span class="zona ${claseFase(fase)}" title="${esc(fase)}">${i + 1}</span></td>
+        <td class="nom">${img(t.n)}<span>${esc(titulo(t.n))}</span></td>
+        <td>${t.pj}</td><td>${t.v}</td><td>${t.e}</td><td>${t.d}</td><td>${t.gf}:${t.gc}</td><td>${t.dg > 0 ? '+' : ''}${t.dg}</td><td class="pts">${t.pts}</td></tr>`;
+    }).join('');
+    const fases = [...new Set(Object.values(z))];
+    return `<div class="desliza"><table><thead><tr><th>#</th><th>Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>Goles</th><th>DG</th><th>Pts</th></tr></thead><tbody>${filas}</tbody></table></div>
+      <div class="leyenda">${fases.map((f) => `<span><i style="background:var(--${claseFase(f) || 'e'})"></i>${esc(f)}</span>`).join('')}
+      <span>${cl.jugados}/${cl.total} jugados${cl.terminado ? ' · grupo terminado' : ''}</span></div>`;
+  }
+
+  function partidosDeEquipo(c) {
+    const grupo = c.partidos.filter((p) => K(p.equipoA) === eq || K(p.equipoB) === eq).map((p) => ({p, tipo: 'grupo'}));
+    const ko = [];
+    for (const f of c.fasesEliminatorias || []) {
+      for (const r of cuadroFase(c, f)) for (const x of r.partidos) {
+        if (x.A.nombre === eq || x.B.nombre === eq) ko.push({p: x.p, tipo: 'ko', fase: f.nombre, ronda: r.nombre, x});
+      }
+    }
+    return {grupo: grupo.sort((a, b) => ordenHora(a.p, b.p)), ko: ko.sort((a, b) => ordenHora(a.p, b.p))};
+  }
+  // partido KO en formato de fila (golesA -> resultadoA)
+  const koComoPartido = (x) => Object.assign({}, x.p, {
+    resultadoA: x.p.golesA, resultadoB: x.p.golesB, penaltisA: x.p.penalesA, penaltisB: x.p.penalesB,
+    estado: num(x.p.golesA) != null && num(x.p.golesB) != null ? 'Finalizado' : 'Pendiente'});
+
+  function pintarTodo() {
+    if (!D) return;
+    const cats = D.categorias;
+    D.categorias.forEach((c) => delete c._cl);
+    cat = cats.find((c) => c.nombre === (cat && cat.nombre)) || cats.find((c) => c.nombre === (params.get('cat') || CAT_DEFECTO)) || cats[0];
+    $('sel-cat').innerHTML = cats.map((c) => `<option ${c === cat ? 'selected' : ''}>${esc(c.nombre)}</option>`).join('');
+
+    const equipos = [...new Set(cat.grupos.flatMap((g) => g.equipos.map((e) => K(e.nombre))))].sort((a, b) => a.localeCompare(b, 'es'));
+    if (!eq || !equipos.includes(eq)) eq = equipos.includes(K(params.get('equipo') || '')) ? K(params.get('equipo')) : equipos.includes(EQ_DEFECTO) ? EQ_DEFECTO : equipos[0];
+    $('sel-eq').innerHTML = equipos.map((n) => `<option value="${esc(n)}" ${n === eq ? 'selected' : ''}>${esc(titulo(n))}</option>`).join('');
+
+    const gi = cat.grupos.findIndex((g) => g.equipos.some((e) => K(e.nombre) === eq));
+    const g = cat.grupos[gi];
+    if (grupoVista == null || grupoVista >= cat.grupos.length) grupoVista = gi >= 0 ? gi : 0;
+
+    aplicarColores();
+    document.title = `${titulo(eq)} · Cantabria Infinita ${cat.nombre}`;
+    $('nombre').textContent = titulo(eq);
+    const imgE = $('escudo'); const src = escudo(eq);
+    imgE.hidden = !src; if (src) { imgE.onerror = () => { imgE.hidden = true; }; imgE.src = src; }
+    const hora = D.actualizado ? new Date(D.actualizado).toLocaleTimeString('es-ES', {hour: '2-digit', minute: '2-digit'}) : '—';
+    $('subtitulo').textContent = `${cat.nombre} · ${g ? g.nombre : ''} · datos de las ${hora}`;
+    $('pie').textContent = `Datos de torneosanbernabe.com (último cambio ${hora}, comprobado ${ultimaComprobacion ? ultimaComprobacion.toLocaleTimeString('es-ES', {hour: '2-digit', minute: '2-digit'}) : ''})`;
+
+    // Cifras
+    const cl = gi >= 0 ? cacheClasif(cat)[gi] : null;
+    const pos = cl ? cl.orden.findIndex((t) => t.n === eq) : -1;
+    const st = cl && pos >= 0 ? cl.orden[pos] : stats();
+    const z = zonas(cat), faseZona = z[`G${gi + 1}_${pos + 1}`] || '';
+    const mios = partidosDeEquipo(cat);
+    const racha = mios.grupo.filter((x) => jugado(x.p)).map((x) => {
+      const yoA = K(x.p.equipoA) === eq, gf = num(yoA ? x.p.resultadoA : x.p.resultadoB), gc = num(yoA ? x.p.resultadoB : x.p.resultadoA);
+      return gf > gc ? 'V' : gf === gc ? 'E' : 'D';
+    });
+    $('cifras').innerHTML = `
+      <div class="cifra"><div class="et">Posición</div><div class="val">${pos >= 0 && st.pj ? pos + 1 + 'º' : '—'}</div><div class="sub">${faseZona ? 'Ahora: ' + esc(faseZona) : esc(g ? g.nombre : '')}</div></div>
+      <div class="cifra"><div class="et">Puntos</div><div class="val">${st.pts}</div><div class="sub">${st.pj} jugados · ${st.v}-${st.e}-${st.d}</div></div>
+      <div class="cifra"><div class="et">Goles</div><div class="val">${st.gf}:${st.gc}</div><div class="sub">Dif. ${st.dg > 0 ? '+' : ''}${st.dg}</div></div>
+      <div class="cifra"><div class="et">Resultados</div><div class="racha">${racha.length ? racha.map((r) => `<span class="ficha ${r}">${r}</span>`).join('') : '<span class="sub">Sin jugar aún</span>'}</div><div class="sub">${mios.grupo.length - racha.length} por jugar en grupo</div></div>`;
+
+    // Próximo / en juego
+    const todos = [...mios.grupo.map((x) => ({p: x.p, et: x.p.grupo, A: K(x.p.equipoA), B: K(x.p.equipoB)})),
+      ...mios.ko.map((x) => ({p: koComoPartido(x.x), et: `${x.fase} · ${x.ronda}`, A: x.x.A.nombre, B: x.x.B.nombre, prov: x.x.A.prov || x.x.B.prov}))];
+    const vivo = todos.find((x) => enJuego(x.p));
+    const prox = vivo || todos.filter((x) => !jugado(x.p)).sort((a, b) => ordenHora(a.p, b.p))[0];
+    if (prox) {
+      const rival = prox.A === eq ? prox.B : prox.A;
+      $('b-proximo').innerHTML = `<div class="proximo">
+        <div class="cabecera"><h2>${vivo ? 'Jugando ahora' : 'Próximo partido'}</h2>${vivo ? '<span class="tag vivo">En juego</span>' : prox.prov ? '<span class="tag">Provisional</span>' : ''}</div>
+        <div class="cruce">vs ${esc(titulo(rival || 'Por decidir'))}<small>${esc(diaCorto(prox.p.fecha))} · ${esc(prox.p.horaInicio || '')} · ${esc(prox.p.sede || '')}${prox.p.campo ? ' · campo ' + esc(prox.p.campo) : ''} · ${esc(prox.et)}</small></div>
+        ${filaPartido(prox.p, {A: prox.A, B: prox.B})}</div>`;
+    } else {
+      $('b-proximo').innerHTML = `<h2>Próximo partido</h2><p class="vacio">No quedan partidos programados para ${esc(titulo(eq))}.</p>`;
+    }
+
+    // Mis partidos
+    $('t-mios').textContent = `Partidos de ${titulo(eq)}`;
+    let html = mios.grupo.map((x) => filaPartido(x.p, {etiqueta: esc(x.p.grupo)})).join('');
+    if (mios.ko.length) html += `<h3>Fase final</h3>` + mios.ko.map((x) => filaPartido(koComoPartido(x.x), {A: x.x.A.nombre, B: x.x.B.nombre, etiqueta: `<span class="tag ${claseFase(x.fase)}">${esc(x.fase)}</span> ${esc(x.ronda)}${(x.x.A.prov || x.x.B.prov) ? ' (provisional)' : ''}`})).join('');
+    else if (faseZona) html += `<p class="nota" style="margin-top:12px">Si el grupo acabase así, jugaría la <b>${esc(faseZona)}</b>.</p>`;
+    $('mios').innerHTML = html || '<p class="vacio">Sin partidos.</p>';
+
+    // Mi grupo
+    $('t-migrupo').textContent = g ? `Clasificación ${g.nombre}` : 'Clasificación';
+    $('migrupo').innerHTML = gi >= 0 ? tablaGrupo(cat, gi) : '';
+
+    pintarGrupo(); pintarFases();
+  }
+
+  function pintarGrupo() {
+    const gi = cat.grupos.findIndex((g) => g.equipos.some((e) => K(e.nombre) === eq));
+    $('chips-grupos').innerHTML = cat.grupos.map((g, i) =>
+      `<button class="chip${i === gi ? ' mio' : ''}" aria-pressed="${i === grupoVista}" data-g="${i}">${esc(g.nombre.replace(/^Grupo\s+/i, 'Grupo '))}</button>`).join('');
+    const g = cat.grupos[grupoVista];
+    $('g-tabla').innerHTML = tablaGrupo(cat, grupoVista);
+    $('g-partidos').innerHTML = partidosGrupo(cat, g).sort(ordenHora).map((p) => filaPartido(p)).join('') || '<p class="vacio">Sin partidos.</p>';
+  }
+
+  function pintarFases() {
+    const fases = cat.fasesEliminatorias || [];
+    if (!fases.length) { $('chips-fases').innerHTML = ''; $('cuadro').innerHTML = '<p class="vacio">Esta categoría no tiene fase final.</p>'; return; }
+    if (faseVista == null || !fases[faseVista]) {
+      // por defecto, la fase en la que está (o estaría) el equipo
+      const gi = cat.grupos.findIndex((g) => g.equipos.some((e) => K(e.nombre) === eq));
+      const pos = gi >= 0 ? cacheClasif(cat)[gi].orden.findIndex((t) => t.n === eq) : -1;
+      const fz = zonas(cat)[`G${gi + 1}_${pos + 1}`];
+      faseVista = Math.max(0, fases.findIndex((f) => f.nombre === fz));
+    }
+    $('chips-fases').innerHTML = fases.map((f, i) => `<button class="chip" aria-pressed="${i === faseVista}" data-f="${i}">${esc(f.nombre)}</button>`).join('');
+    const rondas = cuadroFase(cat, fases[faseVista]);
+    const lado = (s, goles, pen, gana) => {
+      const n = s.nombre;
+      return `<div class="fila${gana ? ' gana' : ''}"><div class="n${!n || s.prov ? ' prov' : ''}">${n ? img(n) : ''}<span>${esc(n ? titulo(n) : s.etq || 'Por decidir')}${n && s.prov && s.etq ? ' <small>(' + esc(s.etq) + ')</small>' : ''}</span></div>
+        <div class="g">${goles ?? ''}${pen != null ? `<small style="font-size:11px"> (${pen})</small>` : ''}</div></div>`;
+    };
+    $('cuadro').innerHTML = rondas.map((r) => `<div class="ronda"><h4>${esc(r.nombre)}</h4><div class="lista">${r.partidos.map((x) => {
+      const p = x.p, pa = num(p.penalesA), pb = num(p.penalesB), conPen = pa != null && pb != null && (pa || pb);
+      const yo = x.A.nombre === eq || x.B.nombre === eq;
+      return `<div class="ko${yo ? ' yo' : ''}">${lado(x.A, num(p.golesA), conPen ? pa : null, x.ganador && x.ganador === x.A.nombre)}${lado(x.B, num(p.golesB), conPen ? pb : null, x.ganador && x.ganador === x.B.nombre)}
+        <div class="meta">${esc(diaCorto(p.fecha))} ${esc(p.horaInicio || '')} · ${esc(p.sede || '')}${p.campo ? ' · c. ' + esc(p.campo) : ''}</div></div>`;
+    }).join('')}</div></div>`).join('');
+  }
+
+  // ---------- Eventos ----------
+  function guardarURL() {
+    const u = new URL(location.href);
+    if (cat.nombre === CAT_DEFECTO) u.searchParams.delete('cat'); else u.searchParams.set('cat', cat.nombre);
+    if (eq === EQ_DEFECTO) u.searchParams.delete('equipo'); else u.searchParams.set('equipo', titulo(eq));
+    history.replaceState(null, '', u);
+  }
+  $('sel-cat').addEventListener('change', (e) => { cat = D.categorias.find((c) => c.nombre === e.target.value); eq = null; params.delete('equipo'); grupoVista = null; faseVista = null; pintarTodo(); guardarURL(); });
+  $('sel-eq').addEventListener('change', (e) => { eq = e.target.value; grupoVista = null; faseVista = null; pintarTodo(); guardarURL(); });
+  $('chips-grupos').addEventListener('click', (e) => { const b = e.target.closest('[data-g]'); if (b) { grupoVista = +b.dataset.g; pintarGrupo(); } });
+  $('chips-fases').addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (b) { faseVista = +b.dataset.f; pintarFases(); } });
+  $('btn-act').addEventListener('click', cargar);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && (!ultimaComprobacion || Date.now() - ultimaComprobacion > 60000)) cargar(); });
+  setInterval(cargar, REFRESCO);
+  setInterval(() => { if (D) pintarTodo(); }, 60000); // refresca estados "en juego"
+  cargar();
+})();
+</script>
+</body>
+</html>

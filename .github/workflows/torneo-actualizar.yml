@@ -1,0 +1,36 @@
+name: Torneo Cantabria Infinita - actualizar resultados
+
+on:
+  # Lo ideal: un trabajo en cron-job.org cada 5 min (como los otros paneles).
+  # El cron de GitHub queda de respaldo (puede retrasarse).
+  workflow_dispatch:
+  schedule:
+    - cron: "*/5 7-21 7-9 12 *"   # 7-9 de diciembre, de 8:00 a 22:59 hora de Madrid
+
+permissions:
+  contents: write
+
+concurrency:
+  group: torneo
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pillow
+      - name: Descargar resultados del torneo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          python torneo/scripts/actualizar.py
+          git add torneo/data torneo/escudos 2>/dev/null || git add torneo/data
+          if ! git diff --cached --quiet; then
+            git commit -m "Torneo: actualizar resultados"
+            git pull --rebase --autostash && git push
+          fi

@@ -1,4 +1,0 @@
-200 4590 text/html; charset=utf-8 https://www.torneosanbernabe.com/cantabria-infinita?dia=2026-12-08 -> dia08.html
-200 4590 text/html; charset=utf-8 https://www.torneosanbernabe.com/cantabria-infinita -> base.html
-200 2385750 application/json; charset=utf-8 https://www.torneosanbernabe.com/api/data -> api_data.json
-200 1316957 application/json; charset=utf-8 https://www.torneosanbernabe.com/backups/latest.json -> latest.json
