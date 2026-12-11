@@ -268,49 +268,65 @@
       "fecha": "2026-12-12",
       "campo": "Oscar Freire 2",
       "estado": "",
-      "hora": "10:00"
+      "hora": "10:00",
+      "arbitro": "COBO PELAYO, ALVARO",
+      "acta": "246618"
     },
     "Bezana|Ayron": {
       "fecha": "2026-12-13",
       "campo": "Santa Cruz de Bezana",
       "estado": "",
-      "hora": "10:15"
+      "hora": "10:15",
+      "arbitro": "DOMINGUEZ BAÑUELOS, DAVID",
+      "acta": "246619"
     },
     "Esclavas|Valle Lebaniego": {
       "fecha": "2026-12-12",
       "campo": "Comp. Albericia (A)",
       "estado": "",
-      "hora": "12:30"
+      "hora": "12:30",
+      "arbitro": "PEREIRA GUTIERREZ, MARIO",
+      "acta": "246617"
     },
     "Gimnástica|Calasanz": {
       "fecha": "2026-12-13",
       "campo": "El Malecón 2",
       "estado": "",
-      "hora": "10:00"
+      "hora": "10:00",
+      "arbitro": "RUIZ GONZALEZ, ABRAHAM",
+      "acta": "246615"
     },
     "Milinde Reocín|Textil Escudo": {
       "fecha": "2026-12-13",
       "campo": "Puente San Miguel",
       "estado": "",
-      "hora": "10:15"
+      "hora": "10:15",
+      "arbitro": "GUTIERREZ SERNA, JESUS",
+      "acta": "246612"
     },
     "Naval|Polanco": {
       "fecha": "2026-12-12",
       "campo": "Reinosa",
       "estado": "",
-      "hora": "10:00"
+      "hora": "10:00",
+      "arbitro": "RUIZ GONZALEZ, ABRAHAM",
+      "acta": "246616"
     },
     "San Martín|Tropezón": {
       "fecha": "2026-12-12",
       "campo": "Suances",
       "estado": "",
-      "hora": "09:30"
+      "hora": "09:30",
+      "arbitro": "VISPO RODRIGUEZ, ISRAEL",
+      "acta": "246614"
     },
     "Vimenor|San Agustín": {
       "fecha": "2026-12-13",
       "campo": "Vioño",
       "estado": "",
-      "hora": "10:00"
+      "hora": "10:00",
+      "arbitro": "GONZÁLEZ AJA, PABLO",
+      "acta": "246613"
     }
   },
   "15": {
@@ -320,9 +336,10 @@
       "estado": ""
     },
     "Calasanz|Naval": {
-      "fecha": "2026-12-20",
+      "fecha": "2026-12-19",
       "campo": "Comp. Albericia (A)",
-      "estado": ""
+      "estado": "",
+      "hora": "12:30"
     },
     "Marina Sport|Bezana": {
       "fecha": "2026-12-20",
@@ -335,9 +352,10 @@
       "estado": ""
     },
     "San Agustín|San Martín": {
-      "fecha": "2026-12-20",
+      "fecha": "2026-12-19",
       "campo": "San Agustin",
-      "estado": ""
+      "estado": "",
+      "hora": "12:00"
     },
     "Textil Escudo|Vimenor": {
       "fecha": "2026-12-20",
@@ -350,9 +368,10 @@
       "estado": ""
     },
     "Valle Lebaniego|Amistad Sniace": {
-      "fecha": "2026-12-20",
+      "fecha": "2026-12-19",
       "campo": "Tama",
-      "estado": ""
+      "estado": "",
+      "hora": "13:00"
     }
   }
 }
