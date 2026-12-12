@@ -15572,5 +15572,128 @@
       }
     ],
     "marcador": null
+  },
+  "246617": {
+    "version": 2,
+    "jornada": 14,
+    "local": "Esclavas",
+    "visitante": "Valle Lebaniego",
+    "arbitro": "PEREIRA GUTIERREZ, MARIO",
+    "equipos": {
+      "Esclavas": {
+        "titulares": [
+          {
+            "dorsal": "1",
+            "nombre": "SIÑERIZ RODRIGUEZ, MIGUEL"
+          },
+          {
+            "dorsal": "5",
+            "nombre": "PRIETO VENERO, NEL"
+          },
+          {
+            "dorsal": "8",
+            "nombre": "IDROBO GIMIAS, YAMPIER SAID"
+          },
+          {
+            "dorsal": "9",
+            "nombre": "SALVADOR MIERA, CLARA"
+          },
+          {
+            "dorsal": "10",
+            "nombre": "GOMEZ COSIO, ISABEL"
+          },
+          {
+            "dorsal": "16",
+            "nombre": "FERNANDEZ GONZALEZ, DIEGO"
+          },
+          {
+            "dorsal": "20",
+            "nombre": "ALONSO DE CELADA GARCIA, JAIME"
+          },
+          {
+            "dorsal": "22",
+            "nombre": "FERNANDEZ ROSADO, CARLOS"
+          }
+        ],
+        "suplentes": [
+          {
+            "dorsal": "7",
+            "nombre": "MAZA COBO, JORGE"
+          },
+          {
+            "dorsal": "11",
+            "nombre": "VAN DEN EYNDE SOLIS, JUAN"
+          },
+          {
+            "dorsal": "25",
+            "nombre": "SÁNCHEZ-BARCÁIZTEGUI MIGUEL, JAVIER"
+          },
+          {
+            "dorsal": "27",
+            "nombre": "GUERRERO SOLORZANO, DANIEL"
+          }
+        ]
+      },
+      "Valle Lebaniego": {
+        "titulares": [
+          {
+            "dorsal": "1",
+            "nombre": "FEIJOO FERNÁNDEZ, MIGUEL"
+          },
+          {
+            "dorsal": "7",
+            "nombre": "PARVANA, YANNIS RADU"
+          },
+          {
+            "dorsal": "8",
+            "nombre": "PABLOS PRIETO, HUGO"
+          },
+          {
+            "dorsal": "9",
+            "nombre": "GONZÁLEZ ALONSO, MARTÍN"
+          },
+          {
+            "dorsal": "10",
+            "nombre": "MARTIN FOMBELLIDA, MATEO"
+          },
+          {
+            "dorsal": "11",
+            "nombre": "SAINZ BRIZ, VIDAL"
+          },
+          {
+            "dorsal": "13",
+            "nombre": "MARTIN FOMBELLIDA, JIMENA"
+          },
+          {
+            "dorsal": "15",
+            "nombre": "LAMADRID DIAZ, CAYETANO"
+          }
+        ],
+        "suplentes": [
+          {
+            "dorsal": "12",
+            "nombre": "DUQUE DE CELIS, ALEJANDRO"
+          },
+          {
+            "dorsal": "4",
+            "nombre": "POSADA GONZÁLEZ, JAIRO"
+          },
+          {
+            "dorsal": "5",
+            "nombre": "VELARDE FERNÁNDEZ, LARO"
+          },
+          {
+            "dorsal": "14",
+            "nombre": "ROJO FERNANDEZ, LUCAS"
+          },
+          {
+            "dorsal": "16",
+            "nombre": "LOZANO ALBUJAR, SERGIO"
+          }
+        ]
+      }
+    },
+    "goles": [],
+    "marcador": null
   }
 }
