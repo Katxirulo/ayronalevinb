@@ -15314,5 +15314,231 @@
       }
     ],
     "marcador": null
+  },
+  "246618": {
+    "version": 2,
+    "jornada": 14,
+    "local": "Amistad Sniace",
+    "visitante": "Marina Sport",
+    "arbitro": "COBO PELAYO, ALVARO",
+    "equipos": {
+      "Amistad Sniace": {
+        "titulares": [
+          {
+            "dorsal": "1",
+            "nombre": "GUTIERREZ CEREZO, HUGO"
+          },
+          {
+            "dorsal": "3",
+            "nombre": "DE LA TORRE BLANCO, EKAIN"
+          },
+          {
+            "dorsal": "4",
+            "nombre": "DE LA PINTA SALCES, MARIO"
+          },
+          {
+            "dorsal": "5",
+            "nombre": "GARCIA TORRE, MANUEL"
+          },
+          {
+            "dorsal": "7",
+            "nombre": "RODRIGUEZ GOMEZ, PABLO"
+          },
+          {
+            "dorsal": "8",
+            "nombre": "FREIRE SAINZ, JUAN"
+          },
+          {
+            "dorsal": "9",
+            "nombre": "PIÑERO MARTIN, ALBA"
+          },
+          {
+            "dorsal": "15",
+            "nombre": "QUINTANAL ZARRABETIA, JAIRO"
+          }
+        ],
+        "suplentes": [
+          {
+            "dorsal": "13",
+            "nombre": "HOYOS HERRERO, JOEL"
+          },
+          {
+            "dorsal": "12",
+            "nombre": "SOUSA GARCIA, NICO"
+          },
+          {
+            "dorsal": "14",
+            "nombre": "DE SANTIAGO JORRIN, LEO"
+          }
+        ]
+      },
+      "Marina Sport": {
+        "titulares": [
+          {
+            "dorsal": "13",
+            "nombre": "SEOANE ABASCAL, ALEJANDRO"
+          },
+          {
+            "dorsal": "4",
+            "nombre": "CHAPARRO PÉREZ, DIEGO"
+          },
+          {
+            "dorsal": "5",
+            "nombre": "GARRALDA YEZERSKA, MARTIN"
+          },
+          {
+            "dorsal": "6",
+            "nombre": "GOMEZ EXPOSITO, BRUNO"
+          },
+          {
+            "dorsal": "7",
+            "nombre": "MARTINEZ CALLEJA, EDUARDO"
+          },
+          {
+            "dorsal": "8",
+            "nombre": "CASTAÑERA LAVIN, MARTIN"
+          },
+          {
+            "dorsal": "10",
+            "nombre": "MUÑIZ RUIZ, MIGUEL"
+          },
+          {
+            "dorsal": "11",
+            "nombre": "MARTINEZ OPORTO, HECTOR"
+          }
+        ],
+        "suplentes": [
+          {
+            "dorsal": "9",
+            "nombre": "RUIZ DIEZ, ARES"
+          },
+          {
+            "dorsal": "14",
+            "nombre": "SAIZ DIEGO, MAURO"
+          }
+        ]
+      }
+    },
+    "goles": [],
+    "marcador": null
+  },
+  "246616": {
+    "version": 2,
+    "jornada": 14,
+    "local": "Naval",
+    "visitante": "Polanco",
+    "arbitro": "RUIZ GONZALEZ, ABRAHAM",
+    "equipos": {
+      "Naval": {
+        "titulares": [
+          {
+            "dorsal": "1",
+            "nombre": "FRAILE OLEA, DANIEL"
+          },
+          {
+            "dorsal": "8",
+            "nombre": "RAMOS CALDERON, MANUEL"
+          },
+          {
+            "dorsal": "27",
+            "nombre": "DIEZ PEDRACES, LUIS"
+          },
+          {
+            "dorsal": "28",
+            "nombre": "CUEVAS GUTIERREZ, AITOR"
+          },
+          {
+            "dorsal": "29",
+            "nombre": "CEBALLOS JORRIN, MARTIN"
+          },
+          {
+            "dorsal": "30",
+            "nombre": "CASTAÑOS DE LEON, CRISTHIAN YARIEL"
+          },
+          {
+            "dorsal": "31",
+            "nombre": "MENDES RUIZ, MARCO"
+          },
+          {
+            "dorsal": "36",
+            "nombre": "PEREZ LOPEZ, MARTIN"
+          }
+        ],
+        "suplentes": [
+          {
+            "dorsal": "6",
+            "nombre": "MANCHON GARCIA, MARIO"
+          },
+          {
+            "dorsal": "10",
+            "nombre": "GUTIERREZ BUSTILLO, DIEGO"
+          },
+          {
+            "dorsal": "33",
+            "nombre": "LOPEZ GOMEZ, MARTIN"
+          },
+          {
+            "dorsal": "38",
+            "nombre": "MANTILLA MARTIN, LEO"
+          },
+          {
+            "dorsal": "42",
+            "nombre": "HERREROS GUTIERREZ, AXEL"
+          }
+        ]
+      },
+      "Polanco": {
+        "titulares": [
+          {
+            "dorsal": "1",
+            "nombre": "SÁNCHEZ ÁLVAREZ, DAVID"
+          },
+          {
+            "dorsal": "4",
+            "nombre": "MARTÍNEZ DÍEZ, MARCO"
+          },
+          {
+            "dorsal": "8",
+            "nombre": "GONZÁLEZ GARCÍA, PABLO"
+          },
+          {
+            "dorsal": "16",
+            "nombre": "GONZALEZ FERNANDEZ, CARLO"
+          },
+          {
+            "dorsal": "19",
+            "nombre": "GARCÍA GONZÁLEZ, PABLO"
+          },
+          {
+            "dorsal": "28",
+            "nombre": "DÍAZ GUTIÉRREZ, ENZO"
+          },
+          {
+            "dorsal": "40",
+            "nombre": "CRUCES POSTIGO, DAVID"
+          },
+          {
+            "dorsal": "80",
+            "nombre": "LOKE HARTFORD, LEO ZEN YU"
+          }
+        ],
+        "suplentes": [
+          {
+            "dorsal": "9",
+            "nombre": "BUENAGA OBESO, MARIO"
+          },
+          {
+            "dorsal": "10",
+            "nombre": "HERRERA SAIZ, ENZO"
+          },
+          {
+            "dorsal": "25",
+            "nombre": "AGUERO VELASCO, JAIME"
+          }
+        ]
+      }
+    },
+    "goles": [],
+    "marcador": null
   }
 }
