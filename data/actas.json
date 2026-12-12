@@ -15693,7 +15693,38 @@
         ]
       }
     },
-    "goles": [],
+    "goles": [
+      {
+        "minuto": 13,
+        "jugador": "SAINZ BRIZ, VIDAL",
+        "equipo": "Valle Lebaniego",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 33,
+        "jugador": "PABLOS PRIETO, HUGO",
+        "equipo": "Valle Lebaniego",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 46,
+        "jugador": "MARTIN FOMBELLIDA, MATEO",
+        "equipo": "Valle Lebaniego",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 48,
+        "jugador": "SALVADOR MIERA, CLARA",
+        "equipo": "Esclavas",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 55,
+        "jugador": "MARTIN FOMBELLIDA, MATEO",
+        "equipo": "Valle Lebaniego",
+        "tipo": "normal"
+      }
+    ],
     "marcador": null
   }
 }
