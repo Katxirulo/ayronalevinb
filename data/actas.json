@@ -15419,7 +15419,20 @@
         ]
       }
     },
-    "goles": [],
+    "goles": [
+      {
+        "minuto": 34,
+        "jugador": "GARCIA TORRE, MANUEL",
+        "equipo": "Amistad Sniace",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 55,
+        "jugador": "MARTINEZ OPORTO, HECTOR",
+        "equipo": "Marina Sport",
+        "tipo": "normal"
+      }
+    ],
     "marcador": null
   },
   "246616": {
@@ -15538,7 +15551,26 @@
         ]
       }
     },
-    "goles": [],
+    "goles": [
+      {
+        "minuto": 4,
+        "jugador": "CRUCES POSTIGO, DAVID",
+        "equipo": "Polanco",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 23,
+        "jugador": "HERREROS GUTIERREZ, AXEL",
+        "equipo": "Naval",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 32,
+        "jugador": "CEBALLOS JORRIN, MARTIN",
+        "equipo": "Naval",
+        "tipo": "normal"
+      }
+    ],
     "marcador": null
   }
 }
