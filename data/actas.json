@@ -15206,5 +15206,113 @@
       }
     ],
     "marcador": null
+  },
+  "246614": {
+    "version": 2,
+    "jornada": 14,
+    "local": "San Martín",
+    "visitante": "Tropezón",
+    "arbitro": "VISPO RODRIGUEZ, ISRAEL",
+    "equipos": {
+      "San Martín": {
+        "titulares": [
+          {
+            "dorsal": "13",
+            "nombre": "FERNANDEZ ALDA, MARCO"
+          },
+          {
+            "dorsal": "6",
+            "nombre": "SEDANO CORRALES, BRUNO"
+          },
+          {
+            "dorsal": "7",
+            "nombre": "PEÑIL GARCÍA, MARTÍN"
+          },
+          {
+            "dorsal": "9",
+            "nombre": "ROLDAN RUBAYO, HUGO"
+          },
+          {
+            "dorsal": "10",
+            "nombre": "GUTIERREZ VILA, CLAUDIA"
+          },
+          {
+            "dorsal": "14",
+            "nombre": "OBREGON TRESGALLO, TOMAS"
+          },
+          {
+            "dorsal": "15",
+            "nombre": "DIAZ MERINO, LUIS"
+          },
+          {
+            "dorsal": "16",
+            "nombre": "HOYAL PEREZ, TEO"
+          }
+        ],
+        "suplentes": [
+          {
+            "dorsal": "8",
+            "nombre": "RODRIGUEZ BASAÑEZ, ALBERTO"
+          }
+        ]
+      },
+      "Tropezón": {
+        "titulares": [
+          {
+            "dorsal": "1",
+            "nombre": "AGUDO DEL RIO, PEDRO"
+          },
+          {
+            "dorsal": "4",
+            "nombre": "OMAR GONZALEZ, OMAR"
+          },
+          {
+            "dorsal": "6",
+            "nombre": "GUTIERREZ DEL RIO, VIDAL"
+          },
+          {
+            "dorsal": "7",
+            "nombre": "CAMARA CAMARA, ALIOU"
+          },
+          {
+            "dorsal": "10",
+            "nombre": "BUENAGA FERNANDEZ CUETO, MAURO"
+          },
+          {
+            "dorsal": "12",
+            "nombre": "VILLAR OCHANDO, LUCAS"
+          },
+          {
+            "dorsal": "14",
+            "nombre": "LAMA MARTINEZ PEDROSA, LUCAS"
+          },
+          {
+            "dorsal": "15",
+            "nombre": "FERNANDEZ GUTIERREZ, ERIK"
+          }
+        ],
+        "suplentes": [
+          {
+            "dorsal": "8",
+            "nombre": "HENAO MARTINEZ, STEVEN ALEJANDRO"
+          }
+        ]
+      }
+    },
+    "goles": [
+      {
+        "minuto": 36,
+        "jugador": "PEÑIL GARCÍA, MARTÍN",
+        "equipo": "San Martín",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 54,
+        "jugador": "RODRIGUEZ BASAÑEZ, ALBERTO",
+        "equipo": "San Martín",
+        "tipo": "normal"
+      }
+    ],
+    "marcador": null
   }
 }
