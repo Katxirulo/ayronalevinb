@@ -378,5 +378,47 @@
       "estado": "",
       "hora": "13:00"
     }
+  },
+  "16": {
+    "Calasanz|Esclavas": {
+      "fecha": "2027-01-10",
+      "campo": "Comp. Albericia (A)",
+      "estado": ""
+    },
+    "Marina Sport|Ayron": {
+      "fecha": "2027-01-10",
+      "campo": "Alberto Perez Blanco 1",
+      "estado": ""
+    },
+    "Polanco|Amistad Sniace": {
+      "fecha": "2027-01-10",
+      "campo": "Polanco",
+      "estado": ""
+    },
+    "San Agustín|Gimnástica": {
+      "fecha": "2027-01-10",
+      "campo": "San Agustin",
+      "estado": ""
+    },
+    "Textil Escudo|San Martín": {
+      "fecha": "2027-01-10",
+      "campo": "Cabezón de la Sal",
+      "estado": ""
+    },
+    "Tropezón|Naval": {
+      "fecha": "2027-01-10",
+      "campo": "Tanos 2",
+      "estado": ""
+    },
+    "Valle Lebaniego|Bezana": {
+      "fecha": "2027-01-10",
+      "campo": "Tama",
+      "estado": ""
+    },
+    "Vimenor|Milinde Reocín": {
+      "fecha": "2027-01-10",
+      "campo": "Vioño",
+      "estado": ""
+    }
   }
 }
