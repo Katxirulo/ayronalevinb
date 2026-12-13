@@ -15975,7 +15975,26 @@
         ]
       }
     },
-    "goles": [],
+    "goles": [
+      {
+        "minuto": 17,
+        "jugador": "GOMEZ NIEVES, MARIO",
+        "equipo": "Milinde Reocín",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 35,
+        "jugador": "LOPEZ RENEDO, MARTIN",
+        "equipo": "Textil Escudo",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 38,
+        "jugador": "DIESTRO RAMOS, PABLO",
+        "equipo": "Milinde Reocín",
+        "tipo": "normal"
+      }
+    ],
     "marcador": null
   },
   "246613": {
@@ -16135,6 +16154,170 @@
         "minuto": 50,
         "jugador": "SAEZ ALVAREZ-NOVOA, DAVID",
         "equipo": "San Agustín",
+        "tipo": "normal"
+      }
+    ],
+    "marcador": null
+  },
+  "246619": {
+    "version": 2,
+    "jornada": 14,
+    "local": "Bezana",
+    "visitante": "Ayron",
+    "arbitro": "DOMINGUEZ BAÑUELOS, DAVID",
+    "equipos": {
+      "Bezana": {
+        "titulares": [
+          {
+            "dorsal": "1",
+            "nombre": "RODRIGUEZ ROJO, MARTIN"
+          },
+          {
+            "dorsal": "5",
+            "nombre": "DONICA DONICA, MAXIM"
+          },
+          {
+            "dorsal": "8",
+            "nombre": "DIEZ ARRIBAS, LUCAS"
+          },
+          {
+            "dorsal": "10",
+            "nombre": "PEREZ JIMENEZ, ALEJANDRO"
+          },
+          {
+            "dorsal": "11",
+            "nombre": "SOLAR MIERMONT, FABIO"
+          },
+          {
+            "dorsal": "12",
+            "nombre": "POO ORDOÑEZ, DARIO"
+          },
+          {
+            "dorsal": "14",
+            "nombre": "CASUSO DE LA FUENTE, MIGUEL"
+          },
+          {
+            "dorsal": "15",
+            "nombre": "FIGUEROA PAEZ, JUAN ESTEBAN"
+          }
+        ],
+        "suplentes": [
+          {
+            "dorsal": "2",
+            "nombre": "RUIZ MARTINEZ, LEO"
+          },
+          {
+            "dorsal": "3",
+            "nombre": "CASTAÑO DARAVIÑA, JACOBO"
+          },
+          {
+            "dorsal": "4",
+            "nombre": "LOPEZ MAZO, IVAN"
+          },
+          {
+            "dorsal": "6",
+            "nombre": "NAKHAL ESTRADA, MOISES DAVID"
+          },
+          {
+            "dorsal": "7",
+            "nombre": "GONZALEZ-ORTEGA HAYA, PABLO"
+          },
+          {
+            "dorsal": "9",
+            "nombre": "TORRONTEGUI GARCIA, DIEGO"
+          }
+        ]
+      },
+      "Ayron": {
+        "titulares": [
+          {
+            "dorsal": "1",
+            "nombre": "SAN ROMÁN RUIZ, PABLO"
+          },
+          {
+            "dorsal": "4",
+            "nombre": "GUTIERREZ CARRAL, JUAN"
+          },
+          {
+            "dorsal": "5",
+            "nombre": "SAINZ SAINZ, HUGO"
+          },
+          {
+            "dorsal": "7",
+            "nombre": "ÁLVAREZ SAN EMETERIO, IKER"
+          },
+          {
+            "dorsal": "8",
+            "nombre": "RODRIGUEZ HERRERO, DAVID"
+          },
+          {
+            "dorsal": "10",
+            "nombre": "EXPÓSITO GOMEZ, DIEGO"
+          },
+          {
+            "dorsal": "11",
+            "nombre": "ORDOÑEZ FRAILE, ASIER"
+          },
+          {
+            "dorsal": "12",
+            "nombre": "APARICIO CRESPO, ALEJANDRO"
+          }
+        ],
+        "suplentes": [
+          {
+            "dorsal": "2",
+            "nombre": "CARRAL COBO, LEO"
+          },
+          {
+            "dorsal": "6",
+            "nombre": "ORTIZ FERNANDEZ, IGOR"
+          },
+          {
+            "dorsal": "9",
+            "nombre": "MARTÍN SÁNCHEZ, SERGIO"
+          },
+          {
+            "dorsal": "18",
+            "nombre": "CARRANDI DIAZ, MATEO"
+          }
+        ]
+      }
+    },
+    "goles": [
+      {
+        "minuto": 9,
+        "jugador": "ORDOÑEZ FRAILE, ASIER",
+        "equipo": "Ayron",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 11,
+        "jugador": "ORDOÑEZ FRAILE, ASIER",
+        "equipo": "Ayron",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 39,
+        "jugador": "RODRIGUEZ HERRERO, DAVID",
+        "equipo": "Ayron",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 45,
+        "jugador": "DONICA DONICA, MAXIM",
+        "equipo": "Bezana",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 48,
+        "jugador": "SAN ROMÁN RUIZ, PABLO",
+        "equipo": "Ayron",
+        "tipo": "normal"
+      },
+      {
+        "minuto": 54,
+        "jugador": "LOPEZ MAZO, IVAN",
+        "equipo": "Bezana",
         "tipo": "normal"
       }
     ],
