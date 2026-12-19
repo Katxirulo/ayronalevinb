@@ -560,6 +560,12 @@ def revisar_jornadas(filas, cal, actas):
             terminado = (ini is not None and ahora >= ini + DURACION_PARTIDO) or (p or {}).get("estado") == "final"
             reciente = ini is not None and ahora - ini <= timedelta(days=1, hours=12)
             estado = (p or {}).get("estado", "")
+            # Un partido suspendido/aplazado sigue así aunque la federación deje de mostrar la etiqueta,
+            # hasta que le pongan otra fecha o aparezca un marcador.
+            prev = previo.get(clave, {})
+            if estado == "" and prev.get("estado") == "aplazado" and d.get("fecha") == prev.get("fecha") \
+                    and not (p and p.get("marcador")):
+                estado = "aplazado"
             d["estado"] = estado
             if estado == "en_juego" or estado == "aplazado":
                 # Mientras la federación lo marca así no hay resultado; si había uno puesto, se quita.
