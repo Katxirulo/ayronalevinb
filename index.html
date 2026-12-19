@@ -289,6 +289,8 @@ button.pj-res.abre[aria-expanded=true] .flecha{transform:rotate(180deg)}
 .pestanas-j{margin:10px 0 2px}
 @media (max-width:560px){.pestanas-j{width:100%}.pestanas-j .boton{flex:1}}
 .tag-acta{font-size:12px;font-weight:800;color:#7A4B00;background:#FFE7A8;border-radius:999px;padding:2px 9px}
+.tag-susp{font-size:12px;font-weight:800;color:#8A1C1C;background:#FBD9D9;border-radius:999px;padding:2px 9px}
+.pj-res.susp{background:#FBD9D9;color:#8A1C1C;font-size:13px;font-weight:700}
 .pj-res.acta{background:#FFE7A8;color:#7A4B00;font-size:18px;letter-spacing:2px}
 .pestanas-j .boton{display:flex;flex-direction:column;align-items:center;line-height:1.15;padding:6px 10px}
 .pest-t{font-weight:800}
@@ -1010,15 +1012,17 @@ jornada,local,visitante,goles_local,goles_visitante
   function inicio(p) {
     return p.cal.fecha && p.cal.hora && !p.cal.aprox ? new Date(p.cal.fecha + 'T' + p.cal.hora + ':00') : null;
   }
+  // Suspendido/aplazado por la federación (p. ej. por el temporal): no cuenta como jugado ni suma puntos
+  const suspendido = (p) => p.gl === null && p.cal && p.cal.estado === 'aplazado';
   function enJuego(p) {
-    if (p.gl !== null) return false;
+    if (p.gl !== null || suspendido(p)) return false;
     const i = inicio(p);
     if (!i) return p.cal.estado === 'en_juego';
     const ahora = new Date();
     return i <= ahora && ahora < new Date(i.getTime() + DURACION_MIN * 60000);
   }
   function sinActa(p) {
-    if (p.gl !== null || enJuego(p)) return false;
+    if (p.gl !== null || suspendido(p) || enJuego(p)) return false;
     const i = inicio(p);
     return !!i && new Date() >= new Date(i.getTime() + DURACION_MIN * 60000);
   }
@@ -1057,7 +1061,9 @@ jornada,local,visitante,goles_local,goles_visitante
     // Rojo «En juego» solo si hay algún partido disputándose ahora; si no, cuántos se han jugado
     const vivos = psV.filter((p) => enJuego(p)).length, esperando = psV.filter((p) => sinActa(p)).length;
     const conHora = psV.filter((p) => p.cal.fecha && p.cal.hora && !p.cal.aprox).length;
-    est.textContent = vivos ? `En juego · ${vivos} ${vivos === 1 ? 'partido' : 'partidos'}`
+    const susp = psV.filter((p) => suspendido(p)).length;
+    est.textContent = susp && susp + hechosV === psV.length ? (hechosV ? `${susp} ${susp === 1 ? 'suspendido' : 'suspendidos'} · ${hechosV} de ${psV.length} jugados` : 'Jornada suspendida')
+      : vivos ? `En juego · ${vivos} ${vivos === 1 ? 'partido' : 'partidos'}`
       : esperando ? `Esperando ${esperando === 1 ? 'acta' : esperando + ' actas'} · ${hechosV} de ${psV.length} jugados`
       : hechosV === psV.length ? 'Terminada'
       : JV < J ? `${hechosV} de ${psV.length} jugados`
@@ -1066,7 +1072,8 @@ jornada,local,visitante,goles_local,goles_visitante
       : `${hechosV} de ${psV.length} jugados`;
     est.className = 'estado-j' + (vivos ? ' vivo' : '');
     const dias = [...new Set(psV.map((p) => p.cal.fecha).filter(Boolean))].sort();
-    document.getElementById('nota-jornada').textContent = dias.length
+    document.getElementById('nota-jornada').textContent = susp ? (susp === psV.length ? 'Todos los partidos de esta jornada se han suspendido. No cuentan para la clasificación hasta que se jueguen.' : 'Los partidos suspendidos no cuentan para la clasificación hasta que se jueguen.')
+      : dias.length
       ? (hechosV === psV.length ? 'Se jugó ' + dias.map((d) => fecha(d, fmtDiaLargo)).join(' y ') + '.'
         : 'Se juega ' + dias.map((d) => fecha(d, fmtDiaLargo)).join(' y ') + '. Las barras son las probabilidades de cada resultado.')
       : 'Horarios aún no publicados por la federación. Las barras son las probabilidades de cada resultado.';
@@ -1074,13 +1081,13 @@ jornada,local,visitante,goles_local,goles_visitante
     document.getElementById('lista-jornada').innerHTML = psV.map((p) => {
       const c = p.cal, yo = p.local === eq || p.visitante === eq;
       const meta = [
-        p.gl !== null ? '<span class="tag-final">Final</span>' : enJuego(p) ? '<span class="tag-vivo">En juego</span>' : sinActa(p) ? '<span class="tag-acta">Pendiente de acta</span>' : '',
+        p.gl !== null ? '<span class="tag-final">Final</span>' : suspendido(p) ? '<span class="tag-susp">Suspendido</span>' : enJuego(p) ? '<span class="tag-vivo">En juego</span>' : sinActa(p) ? '<span class="tag-acta">Pendiente de acta</span>' : '',
         c.fecha ? `<b>${esc(fecha(c.fecha))}</b>` : '<b>Fecha por confirmar</b>',
         c.hora && !c.aprox ? `<b>${esc(c.hora)} h</b>` : '',
         c.campo ? esc(c.campo) + (c.ciudad ? ' (' + esc(c.ciudad) + ')' : '') : ''
       ].filter(Boolean).join('<span aria-hidden="true">·</span>');
-      const centro = p.gl !== null ? `<button type="button" class="pj-res abre" data-j="${p.j}" data-l="${esc(p.local)}" data-v="${esc(p.visitante)}" aria-expanded="false" title="Ver goleadores">${p.gl}–${p.gv}<span class="flecha" aria-hidden="true">▾</span></button>` : enJuego(p) ? '<span class="pj-res vivo">· · ·</span>' : sinActa(p) ? '<span class="pj-res acta">· · ·</span>' : '<span class="pj-res pend">vs</span>';
-      const barra = p.gl === null && p.q && !enJuego(p) && !sinActa(p) ? `
+      const centro = p.gl !== null ? `<button type="button" class="pj-res abre" data-j="${p.j}" data-l="${esc(p.local)}" data-v="${esc(p.visitante)}" aria-expanded="false" title="Ver goleadores">${p.gl}–${p.gv}<span class="flecha" aria-hidden="true">▾</span></button>` : suspendido(p) ? '<span class="pj-res susp">Susp.</span>' : enJuego(p) ? '<span class="pj-res vivo">· · ·</span>' : sinActa(p) ? '<span class="pj-res acta">· · ·</span>' : '<span class="pj-res pend">vs</span>';
+      const barra = p.gl === null && p.q && !suspendido(p) && !enJuego(p) && !sinActa(p) ? `
         <div class="barra-prob mini" role="img" aria-label="${esc(p.local)} ${pct(p.q.pl)}%, empate ${pct(p.q.pe)}%, ${esc(p.visitante)} ${pct(p.q.pv)}%">
           <span style="width:${pct(p.q.pl)}%;background:var(--p1)" title="${pct(p.q.pl)}%">${etq(p.q.pl)}</span>
           <span style="width:${pct(p.q.pe)}%;background:var(--e)" title="${pct(p.q.pe)}%">${etq(p.q.pe)}</span>
